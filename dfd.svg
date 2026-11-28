@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048" width="100%" height="100%">
+  <defs>
+    <!-- StarUML Canvas Grid Pattern -->
+    <pattern id="staruml-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#E8EEF7" stroke-width="1.2"/>
+    </pattern>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#142337" />
+    </marker>
+
+    <style>
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 34px; font-weight: bold; fill: #142337; text-anchor: middle; }
+      .entity-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #0A192D; text-anchor: middle; }
+      .entity-sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; fill: #0A192D; text-anchor: middle; }
+      .proc-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #0A192D; text-anchor: middle; }
+      .proc-id { font-family: 'Segoe UI', Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #0A192D; text-anchor: middle; }
+      .store-id { font-family: 'Segoe UI', Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #0A192D; text-anchor: middle; }
+      .store-name { font-family: 'Segoe UI', Arial, sans-serif; font-size: 19px; font-weight: bold; fill: #0A192D; text-anchor: middle; }
+      .label-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #0A192D; }
+      .label-right { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #0A192D; text-anchor: end; }
+      .label-bg { fill: #FFFFFF; }
+      .line { stroke: #142337; stroke-width: 3.6; fill: none; stroke-linecap: round; stroke-linejoin: miter; }
+      .shape-border { stroke: #142337; stroke-width: 4.0; }
+      .shape-fill { fill: #FFFFFF; }
+      .store-body { fill: #FFFFFF; }
+      .frame { stroke: #879BB4; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Pure White Background -->
+  <rect width="2048" height="2048" fill="#FFFFFF" />
+
+  <!-- StarUML Background Grid -->
+  <rect width="2048" height="2048" fill="url(#staruml-grid)" />
+
+  <!-- StarUML Outer Diagram Frame -->
+  <rect x="35" y="35" width="1978" height="1978" class="frame" />
+
+  <!-- Title -->
+  <text x="1024" y="90" class="title">Level-1 DFD: SecureVault - Zero-Knowledge Data Management System</text>
+
+  <!-- Flows -->
+  <!-- Flow 1: User to Proc 1 -->
+  <line x1="1024" y1="300" x2="1024" y2="425" class="line" marker-end="url(#arrow)" />
+  <rect x="1047" y="333" width="180" height="44" class="label-bg" />
+  <text x="1050" y="352" class="label-text">Login Credentials</text>
+  <text x="1050" y="372" class="label-text">(Normal / Duress)</text>
+
+  <!-- Flow 2: Proc 1 to D1 -->
+  <line x1="884" y1="570" x2="535" y2="570" class="line" marker-end="url(#arrow)" />
+  <rect x="552" y="508" width="220" height="44" class="label-bg" />
+  <text x="555" y="526" class="label-text">Verify Password Hash</text>
+  <text x="555" y="548" class="label-text">&amp; Duress Flag</text>
+
+  <!-- Flow 3: Proc 1 to Proc 2 -->
+  <line x1="1024" y1="710" x2="1024" y2="845" class="line" marker-end="url(#arrow)" />
+  <rect x="1047" y="753" width="165" height="44" class="label-bg" />
+  <text x="1050" y="771" class="label-text">Auth Token &amp;</text>
+  <text x="1050" y="793" class="label-text">Session Context</text>
+
+  <!-- Flow 4: Proc 2 to D2 -->
+  <line x1="884" y1="990" x2="535" y2="990" class="line" marker-end="url(#arrow)" />
+  <rect x="552" y="928" width="170" height="44" class="label-bg" />
+  <text x="555" y="946" class="label-text">Ciphertext Blobs</text>
+  <text x="555" y="968" class="label-text">(Base64) &amp; IV</text>
+
+  <!-- Flow 5: D2 to Proc 3 -->
+  <path d="M 300 1036 L 300 1320 L 937 1320" class="line" marker-end="url(#arrow)" />
+  <rect x="437" y="1258" width="205" height="44" class="label-bg" />
+  <text x="440" y="1276" class="label-text">Retrieve Encrypted</text>
+  <text x="440" y="1298" class="label-text">Payload &amp; Metadata</text>
+
+  <!-- Flow 6: Proc 2 to Proc 3 -->
+  <line x1="1024" y1="1130" x2="1024" y2="1285" class="line" marker-end="url(#arrow)" />
+  <rect x="1047" y="1183" width="175" height="44" class="label-bg" />
+  <text x="1050" y="1201" class="label-text">Asset Metadata &amp;</text>
+  <text x="1050" y="1223" class="label-text">Key Specs</text>
+
+  <!-- Flow 7: Proc 3 to D3 -->
+  <line x1="884" y1="1430" x2="535" y2="1430" class="line" marker-end="url(#arrow)" />
+  <rect x="552" y="1368" width="175" height="44" class="label-bg" />
+  <text x="555" y="1386" class="label-text">Session Validity &amp;</text>
+  <text x="555" y="1408" class="label-text">Audit Events</text>
+
+  <!-- Flow 8: Proc 3 to Proc 4 -->
+  <line x1="1164" y1="1430" x2="1385" y2="1430" class="line" marker-end="url(#arrow)" />
+  <rect x="1172" y="1364" width="180" height="44" class="label-bg" />
+  <text x="1175" y="1382" class="label-text">Share Request &amp;</text>
+  <text x="1175" y="1404" class="label-text">Token Generation</text>
+
+  <!-- Flow 9: Proc 3 to D4 -->
+  <line x1="1024" y1="1570" x2="1024" y2="1815" class="line" marker-end="url(#arrow)" />
+  <rect x="1047" y="1659" width="165" height="44" class="label-bg" />
+  <text x="1050" y="1677" class="label-text">Generated Share</text>
+  <text x="1050" y="1699" class="label-text">Token Records</text>
+
+  <!-- Flow 10: Proc 4 to D4 -->
+  <path d="M 1530 1570 L 1530 1866 L 1255 1866" class="line" marker-end="url(#arrow)" />
+  <rect x="1282" y="1804" width="200" height="44" class="label-bg" />
+  <text x="1285" y="1822" class="label-text">Token Validation &amp;</text>
+  <text x="1285" y="1844" class="label-text">Max Limits Check</text>
+
+  <!-- Flow 11: D4 to D3 -->
+  <path d="M 800 1866 L 300 1866 L 300 1481" class="line" marker-end="url(#arrow)" />
+  <rect x="322" y="1634" width="160" height="26" class="label-bg" />
+  <text x="325" y="1652" class="label-text">Access Audit Logs</text>
+
+  <!-- Flow 12: Proc 4 to Public Recipient -->
+  <path d="M 1670 1430 L 1815 1430 L 1815 1075" class="line" marker-end="url(#arrow)" />
+  <rect x="1575" y="1214" width="220" height="44" class="label-bg" />
+  <text x="1790" y="1232" class="label-right">Expiring Link Delivery</text>
+  <text x="1790" y="1254" class="label-right">&amp; Ciphertext Stream</text>
+
+  <!-- Flow 13: Proc 4 to Authenticated User Loop -->
+  <path d="M 1530 1290 L 1530 230 L 1209 230" class="line" marker-end="url(#arrow)" />
+  <rect x="1245" y="614" width="265" height="44" class="label-bg" />
+  <text x="1505" y="632" class="label-right">Decrypted Asset Stream &amp;</text>
+  <text x="1505" y="654" class="label-right">Real-Time Security Alerts</text>
+
+  <!-- Top Entity: Authenticated User -->
+  <rect x="844" y="160" width="360" height="140" class="shape-fill shape-border" />
+  <text x="1024" y="215" class="entity-title">AUTHENTICATED USER</text>
+  <text x="1024" y="255" class="entity-sub">(Client Browser)</text>
+
+  <!-- Right Entity: Public Recipient -->
+  <rect x="1660" y="930" width="310" height="140" class="shape-fill shape-border" />
+  <text x="1815" y="985" class="entity-title">PUBLIC RECIPIENT</text>
+  <text x="1815" y="1025" class="entity-sub">(Shared Asset Access)</text>
+
+  <!-- Data Store D1 -->
+  <rect x="160" y="524" width="370" height="92" class="store-body" />
+  <line x1="160" y1="524" x2="530" y2="524" class="shape-border" />
+  <line x1="160" y1="616" x2="530" y2="616" class="shape-border" />
+  <rect x="70" y="524" width="90" height="92" class="shape-fill shape-border" />
+  <text x="115" y="582" class="store-id">D1</text>
+  <text x="345" y="578" class="store-name">USERS REPOSITORY</text>
+
+  <!-- Data Store D2 -->
+  <rect x="160" y="944" width="370" height="92" class="store-body" />
+  <line x1="160" y1="944" x2="530" y2="944" class="shape-border" />
+  <line x1="160" y1="1036" x2="530" y2="1036" class="shape-border" />
+  <rect x="70" y="944" width="90" height="92" class="shape-fill shape-border" />
+  <text x="115" y="1002" class="store-id">D2</text>
+  <text x="345" y="998" class="store-name">ENCRYPTED ASSET STORE</text>
+
+  <!-- Data Store D3 -->
+  <rect x="160" y="1384" width="370" height="92" class="store-body" />
+  <line x1="160" y1="1384" x2="530" y2="1384" class="shape-border" />
+  <line x1="160" y1="1476" x2="530" y2="1476" class="shape-border" />
+  <rect x="70" y="1384" width="90" height="92" class="shape-fill shape-border" />
+  <text x="115" y="1442" class="store-id">D3</text>
+  <text x="345" y="1438" class="store-name">AUDIT &amp; SESSION DB</text>
+
+  <!-- Data Store D4 -->
+  <rect x="890" y="1820" width="360" height="92" class="store-body" />
+  <line x1="890" y1="1820" x2="1250" y2="1820" class="shape-border" />
+  <line x1="890" y1="1912" x2="1250" y2="1912" class="shape-border" />
+  <rect x="800" y="1820" width="90" height="92" class="shape-fill shape-border" />
+  <text x="845" y="1878" class="store-id">D4</text>
+  <text x="1070" y="1874" class="store-name">SHARE REPOSITORY</text>
+
+  <!-- Process 1.0 -->
+  <circle cx="1024" cy="570" r="140" class="shape-fill shape-border" />
+  <text x="1024" y="540" class="proc-title">USER AUTH &amp;</text>
+  <text x="1024" y="566" class="proc-title">PANIC CONTROL</text>
+  <text x="1024" y="625" class="proc-id">1.0</text>
+
+  <!-- Process 2.0 -->
+  <circle cx="1024" cy="990" r="140" class="shape-fill shape-border" />
+  <text x="1024" y="960" class="proc-title">CLIENT CRYPTO &amp;</text>
+  <text x="1024" y="986" class="proc-title">VAULT INGESTION</text>
+  <text x="1024" y="1045" class="proc-id">2.0</text>
+
+  <!-- Process 3.0 -->
+  <circle cx="1024" cy="1430" r="140" class="shape-fill shape-border" />
+  <text x="1024" y="1400" class="proc-title">ZERO-KNOWLEDGE</text>
+  <text x="1024" y="1426" class="proc-title">ASSET RETRIEVAL</text>
+  <text x="1024" y="1485" class="proc-id">3.0</text>
+
+  <!-- Process 4.0 -->
+  <circle cx="1530" cy="1430" r="140" class="shape-fill shape-border" />
+  <text x="1530" y="1400" class="proc-title">EPHEMERAL SHARE</text>
+  <text x="1530" y="1426" class="proc-title">GOVERNANCE</text>
+  <text x="1530" y="1485" class="proc-id">4.0</text>
+</svg>

@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 1290" width="1480" height="1290" style="background:#ffffff; font-family:'Segoe UI', Arial, sans-serif;">
+  <rect x="0" y="0" width="1480" height="1290" fill="#ffffff"/>
+  <rect x="12" y="12" width="1456" height="1266" fill="none" stroke="#1e1e1e" stroke-width="1.8"/>
+
+  <!-- Main Title -->
+  <text x="740" y="48" text-anchor="middle" font-size="22" font-weight="700" fill="#0a0a0a" letter-spacing="0.5">
+    SECUREVAULT: ENTITY RELATIONSHIP DIAGRAM (ERD)
+  </text>
+
+  <!-- ================= GROUP 1: FILE STORAGE ================= -->
+  <g transform="translate(40, 68)">
+    <rect width="430" height="755" rx="8" fill="#f6f8fa" stroke="#96a5b4" stroke-width="1.4"/>
+    <text x="16" y="28" font-size="14" font-weight="700" fill="#0f1419">File Storage &amp; Secure Sharing</text>
+
+    <!-- Table: FileMeta -->
+    <g transform="translate(25, 44)">
+      <rect width="380" height="325" rx="7" fill="#ffffff" stroke="#0f1419" stroke-width="2.0"/>
+      <path d="M 0,7 A 7,7 0 0 1 7,0 L 373,0 A 7,7 0 0 1 380,7 L 380,44 L 0,44 Z" fill="#1c2632"/>
+      <line x1="0" y1="44" x2="380" y2="44" stroke="#0f1419" stroke-width="1.8"/>
+      <text x="190" y="28" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">FileMeta (file_meta)</text>
+      
+      <g font-size="12.5" font-weight="700" fill="#050505" transform="translate(16, 72)">
+        <text y="0"><tspan fill="#050505">PK:</tspan><tspan dx="20">id</tspan></text>
+        <text y="28"><tspan fill="#050505">FK:</tspan><tspan dx="20">ownerId</tspan></text>
+        <text y="56">name</text>
+        <text y="84">size</text>
+        <text y="112">type</text>
+        <text y="140">encryptedData</text>
+        <text y="168">iv</text>
+        <text y="196">encryptionKey</text>
+        <text y="224">uploadedAt</text>
+      </g>
+    </g>
+
+    <!-- Table: ShareLink -->
+    <g transform="translate(25, 417)">
+      <rect width="380" height="300" rx="7" fill="#ffffff" stroke="#0f1419" stroke-width="2.0"/>
+      <path d="M 0,7 A 7,7 0 0 1 7,0 L 373,0 A 7,7 0 0 1 380,7 L 380,44 L 0,44 Z" fill="#1c2632"/>
+      <line x1="0" y1="44" x2="380" y2="44" stroke="#0f1419" stroke-width="1.8"/>
+      <text x="190" y="28" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">ShareLink (share_link)</text>
+
+      <g font-size="12.5" font-weight="700" fill="#050505" transform="translate(16, 72)">
+        <text y="0"><tspan fill="#050505">PK:</tspan><tspan dx="20">id</tspan></text>
+        <text y="28"><tspan fill="#050505">FK:</tspan><tspan dx="20">fileId</tspan></text>
+        <text y="56">token</text>
+        <text y="84">expiresAt</text>
+        <text y="112">maxOpens</text>
+        <text y="140">opens</text>
+        <text y="168">password</text>
+        <text y="196">createdAt</text>
+      </g>
+    </g>
+
+    <!-- Vertical Relation FileMeta -> ShareLink -->
+    <line x1="215" y1="369" x2="215" y2="417" stroke="#0a0f14" stroke-width="2.6"/>
+    <!-- One Symbol (||) -->
+    <line x1="206" y1="375" x2="224" y2="375" stroke="#0a0f14" stroke-width="2.6"/>
+    <line x1="206" y1="382" x2="224" y2="382" stroke="#0a0f14" stroke-width="2.6"/>
+    <!-- Crow's Foot (>|) -->
+    <line x1="206" y1="401" x2="224" y2="401" stroke="#0a0f14" stroke-width="2.6"/>
+    <line x1="215" y1="401" x2="207" y2="417" stroke="#0a0f14" stroke-width="2.6"/>
+    <line x1="215" y1="401" x2="223" y2="417" stroke="#0a0f14" stroke-width="2.6"/>
+  </g>
+
+  <!-- ================= GROUP 2: ZERO-KNOWLEDGE VAULT ================= -->
+  <g transform="translate(1005, 68)">
+    <rect width="435" height="350" rx="8" fill="#f6f8fa" stroke="#96a5b4" stroke-width="1.4"/>
+    <text x="16" y="28" font-size="14" font-weight="700" fill="#0f1419">Zero-Knowledge Personal Vault</text>
+
+    <!-- Table: Note -->
+    <g transform="translate(27, 44)">
+      <rect width="380" height="300" rx="7" fill="#ffffff" stroke="#0f1419" stroke-width="2.0"/>
+      <path d="M 0,7 A 7,7 0 0 1 7,0 L 373,0 A 7,7 0 0 1 380,7 L 380,44 L 0,44 Z" fill="#1c2632"/>
+      <line x1="0" y1="44" x2="380" y2="44" stroke="#0f1419" stroke-width="1.8"/>
+      <text x="190" y="28" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">Note (notes)</text>
+
+      <g font-size="12.5" font-weight="700" fill="#050505" transform="translate(16, 72)">
+        <text y="0"><tspan fill="#050505">PK:</tspan><tspan dx="20">id</tspan></text>
+        <text y="28"><tspan fill="#050505">FK:</tspan><tspan dx="20">ownerId</tspan></text>
+        <text y="56">title</text>
+        <text y="84">encryptedContent</text>
+        <text y="112">iv</text>
+        <text y="140">tags</text>
+        <text y="168">createdAt</text>
+        <text y="196">updatedAt</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= GROUP 3: PASSWORD MANAGEMENT ================= -->
+  <g transform="translate(1005, 435)">
+    <rect width="435" height="388" rx="8" fill="#f6f8fa" stroke="#96a5b4" stroke-width="1.4"/>
+    <text x="16" y="28" font-size="14" font-weight="700" fill="#0f1419">Credential &amp; Password Management</text>
+
+    <!-- Table: PasswordEntry -->
+    <g transform="translate(27, 45)">
+      <rect width="380" height="335" rx="7" fill="#ffffff" stroke="#0f1419" stroke-width="2.0"/>
+      <path d="M 0,7 A 7,7 0 0 1 7,0 L 373,0 A 7,7 0 0 1 380,7 L 380,44 L 0,44 Z" fill="#1c2632"/>
+      <line x1="0" y1="44" x2="380" y2="44" stroke="#0f1419" stroke-width="1.8"/>
+      <text x="190" y="28" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">PasswordEntry (password_entries)</text>
+
+      <g font-size="12.5" font-weight="700" fill="#050505" transform="translate(16, 72)">
+        <text y="0"><tspan fill="#050505">PK:</tspan><tspan dx="20">id</tspan></text>
+        <text y="28"><tspan fill="#050505">FK:</tspan><tspan dx="20">ownerId</tspan></text>
+        <text y="56">title</text>
+        <text y="84">username</text>
+        <text y="112">url</text>
+        <text y="140">encryptedPassword</text>
+        <text y="168">iv</text>
+        <text y="196">category</text>
+        <text y="224">createdAt</text>
+        <text y="252">updatedAt</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= CENTER: USER TABLE ================= -->
+  <g transform="translate(545, 295)">
+    <rect width="390" height="325" rx="7" fill="#ffffff" stroke="#0f1419" stroke-width="2.0"/>
+    <path d="M 0,7 A 7,7 0 0 1 7,0 L 383,0 A 7,7 0 0 1 390,7 L 390,44 L 0,44 Z" fill="#1c2632"/>
+    <line x1="0" y1="44" x2="390" y2="44" stroke="#0f1419" stroke-width="1.8"/>
+    <text x="195" y="28" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">User (users)</text>
+
+    <g font-size="12.5" font-weight="700" fill="#050505" transform="translate(16, 72)">
+      <text y="0"><tspan fill="#050505">PK:</tspan><tspan dx="20">id</tspan></text>
+      <text y="28"><tspan fill="#050505">UQ:</tspan><tspan dx="20">email</tspan></text>
+      <text y="56">name</text>
+      <text y="84">passwordHash</text>
+      <text y="112">role</text>
+      <text y="140">failedLoginAttempts</text>
+      <text y="168">twoFactorEnabled</text>
+      <text y="196">duressPasswordHash</text>
+      <text y="224">lastFailedLoginAt</text>
+    </g>
+  </g>
+
+  <!-- ================= GROUP 4: SESSION & AUDIT ================= -->
+  <g transform="translate(160, 845)">
+    <rect width="1160" height="410" rx="8" fill="#f6f8fa" stroke="#96a5b4" stroke-width="1.4"/>
+    <text x="16" y="28" font-size="14" font-weight="700" fill="#0f1419">Session &amp; Audit Governance</text>
+
+    <!-- Table: Session -->
+    <g transform="translate(35, 47)">
+      <rect width="480" height="325" rx="7" fill="#ffffff" stroke="#0f1419" stroke-width="2.0"/>
+      <path d="M 0,7 A 7,7 0 0 1 7,0 L 473,0 A 7,7 0 0 1 480,7 L 480,44 L 0,44 Z" fill="#1c2632"/>
+      <line x1="0" y1="44" x2="480" y2="44" stroke="#0f1419" stroke-width="1.8"/>
+      <text x="240" y="28" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">Session (sessions)</text>
+
+      <g font-size="12.5" font-weight="700" fill="#050505" transform="translate(16, 72)">
+        <text y="0"><tspan fill="#050505">PK:</tspan><tspan dx="20">id</tspan></text>
+        <text y="28"><tspan fill="#050505">FK:</tspan><tspan dx="20">userId</tspan></text>
+        <text y="56">token</text>
+        <text y="84">ip</text>
+        <text y="112">device</text>
+        <text y="140">userAgent</text>
+        <text y="168">isCurrent</text>
+        <text y="196">createdAt</text>
+        <text y="224">lastActive</text>
+      </g>
+    </g>
+
+    <!-- Table: ActivityLog -->
+    <g transform="translate(635, 47)">
+      <rect width="480" height="245" rx="7" fill="#ffffff" stroke="#0f1419" stroke-width="2.0"/>
+      <path d="M 0,7 A 7,7 0 0 1 7,0 L 473,0 A 7,7 0 0 1 480,7 L 480,44 L 0,44 Z" fill="#1c2632"/>
+      <line x1="0" y1="44" x2="480" y2="44" stroke="#0f1419" stroke-width="1.8"/>
+      <text x="240" y="28" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">ActivityLog (activity_log)</text>
+
+      <g font-size="12.5" font-weight="700" fill="#050505" transform="translate(16, 72)">
+        <text y="0"><tspan fill="#050505">PK:</tspan><tspan dx="20">id</tspan></text>
+        <text y="28"><tspan fill="#050505">FK:</tspan><tspan dx="20">userId</tspan></text>
+        <text y="56">action</text>
+        <text y="84">details</text>
+        <text y="112">severity</text>
+        <text y="140">timestamp</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= RELATIONSHIP LINES (OUTSIDE TABLES!) ================= -->
+  <!-- User to FileMeta -->
+  <line x1="545" y1="360" x2="495" y2="360" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="495" y1="360" x2="495" y2="230" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="495" y1="230" x2="445" y2="230" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="539" y1="351" x2="539" y2="369" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="532" y1="351" x2="532" y2="369" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="461" y1="221" x2="461" y2="239" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="461" y1="230" x2="445" y2="222" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="461" y1="230" x2="445" y2="238" stroke="#0a0f14" stroke-width="2.6"/>
+
+  <!-- User to Note -->
+  <line x1="935" y1="350" x2="980" y2="350" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="980" y1="350" x2="980" y2="230" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="980" y1="230" x2="1032" y2="230" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="941" y1="341" x2="941" y2="359" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="948" y1="341" x2="948" y2="359" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="1016" y1="221" x2="1016" y2="239" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="1016" y1="230" x2="1032" y2="222" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="1016" y1="230" x2="1032" y2="238" stroke="#0a0f14" stroke-width="2.6"/>
+
+  <!-- User to Password -->
+  <line x1="935" y1="520" x2="980" y2="520" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="980" y1="520" x2="980" y2="560" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="980" y1="560" x2="1032" y2="560" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="941" y1="511" x2="941" y2="529" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="948" y1="511" x2="948" y2="529" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="1016" y1="551" x2="1016" y2="569" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="1016" y1="560" x2="1032" y2="552" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="1016" y1="560" x2="1032" y2="568" stroke="#0a0f14" stroke-width="2.6"/>
+
+  <!-- User to Session & ActivityLog (Down T-Junction) -->
+  <line x1="740" y1="620" x2="740" y2="735" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="731" y1="626" x2="749" y2="626" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="731" y1="633" x2="749" y2="633" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="435" y1="735" x2="1035" y2="735" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="435" y1="735" x2="435" y2="892" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="426" y1="876" x2="444" y2="876" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="435" y1="876" x2="427" y2="892" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="435" y1="876" x2="443" y2="892" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="1035" y1="735" x2="1035" y2="892" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="1026" y1="876" x2="1044" y2="876" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="1035" y1="876" x2="1027" y2="892" stroke="#0a0f14" stroke-width="2.6"/>
+  <line x1="1035" y1="876" x2="1043" y2="892" stroke="#0a0f14" stroke-width="2.6"/>
+</svg>

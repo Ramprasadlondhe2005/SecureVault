@@ -21,7 +21,11 @@ public class SecurityHeadersConfig implements WebMvcConfigurer {
                     Object handler
             ) {
                 response.setHeader("X-Content-Type-Options", "nosniff");
-                response.setHeader("X-Frame-Options", "DENY");
+                if (request.getRequestURI().startsWith("/h2-console")) {
+                    response.setHeader("X-Frame-Options", "SAMEORIGIN");
+                } else {
+                    response.setHeader("X-Frame-Options", "DENY");
+                }
                 response.setHeader("X-XSS-Protection", "1; mode=block");
                 response.setHeader("Strict-Transport-Security", "max-age=31536000");
                 return true;

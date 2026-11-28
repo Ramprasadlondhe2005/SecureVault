@@ -8,9 +8,11 @@ dist-ssr/
 **/target/
 *.class
 
-# Logs
-*.log
-logs/
+# Database files
+data/
+**/data/
+*.db
+*.mv.db
 
 # OS / Editor
 .DS_Store

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1420" width="1180" height="1420" style="background:#ffffff; font-family:'Segoe UI', Arial, sans-serif;">
+  <defs>
+    <!-- Arrow Marker -->
+    <marker id="uml-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#345880"/>
+    </marker>
+    <!-- StarUML Grid Pattern -->
+    <pattern id="staruml-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="20" y2="0" stroke="#f2f5f9" stroke-width="1"/>
+      <line x1="0" y1="0" x2="0" y2="20" stroke="#f2f5f9" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Grid -->
+  <rect x="0" y="0" width="1180" height="1420" fill="#ffffff"/>
+  <rect x="0" y="0" width="1180" height="1420" fill="url(#staruml-grid)"/>
+
+  <!-- Outer Frame -->
+  <rect x="12" y="12" width="1156" height="1396" fill="none" stroke="#879bb4" stroke-width="1.6"/>
+
+  <!-- Diagram Title -->
+  <text x="590" y="48" text-anchor="middle" font-size="22" font-weight="700" fill="#102640" letter-spacing="0.5">
+    SECUREVAULT: SYSTEM DEVELOPMENT AND OPERATIONAL WORKFLOW
+  </text>
+
+  <!-- Initial State Node -->
+  <circle cx="590" cy="82" r="14" fill="#1c3450"/>
+  <line x1="590" y1="98" x2="590" y2="120" stroke="#345880" stroke-width="4.2" marker-end="url(#uml-arrow)"/>
+
+  <!-- Stage 1 -->
+  <g transform="translate(35, 120)">
+    <rect width="1110" height="96" rx="7" fill="#e0ebf6" stroke="#203e5c" stroke-width="2.0"/>
+    <path d="M 0,7 A 7,7 0 0 1 7,0 L 1103,0 A 7,7 0 0 1 1110,7 L 1110,46 L 0,46 Z" fill="#345a80"/>
+    <line x1="0" y1="46" x2="1110" y2="46" stroke="#203e5c" stroke-width="1.5"/>
+    <text x="555" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">STAGE 1: THREAT MODELING &amp; CRYPTOGRAPHIC REQUIREMENTS</text>
+    <text x="555" y="75" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0c1c30">Analyze cloud vulnerabilities, define zero-knowledge boundaries, and isolate plaintext.</text>
+  </g>
+  <line x1="590" y1="216" x2="590" y2="248" stroke="#345880" stroke-width="4.2" marker-end="url(#uml-arrow)"/>
+
+  <!-- Stage 2 -->
+  <g transform="translate(35, 248)">
+    <rect width="1110" height="96" rx="7" fill="#e0ebf6" stroke="#203e5c" stroke-width="2.0"/>
+    <path d="M 0,7 A 7,7 0 0 1 7,0 L 1103,0 A 7,7 0 0 1 1110,7 L 1110,46 L 0,46 Z" fill="#345a80"/>
+    <line x1="0" y1="46" x2="1110" y2="46" stroke="#203e5c" stroke-width="1.5"/>
+    <text x="555" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">STAGE 2: CLIENT CRYPTOGRAPHIC ENGINE DESIGN (WEB CRYPTO API)</text>
+    <text x="555" y="75" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0c1c30">Implement native AES-256-GCM symmetric encryption and PBKDF2 key derivation in crypto.ts.</text>
+  </g>
+  <line x1="590" y1="344" x2="590" y2="376" stroke="#345880" stroke-width="4.2" marker-end="url(#uml-arrow)"/>
+
+  <!-- Stage 3 -->
+  <g transform="translate(35, 376)">
+    <rect width="1110" height="96" rx="7" fill="#e0ebf6" stroke="#203e5c" stroke-width="2.0"/>
+    <path d="M 0,7 A 7,7 0 0 1 7,0 L 1103,0 A 7,7 0 0 1 1110,7 L 1110,46 L 0,46 Z" fill="#345a80"/>
+    <line x1="0" y1="46" x2="1110" y2="46" stroke="#203e5c" stroke-width="1.5"/>
+    <text x="555" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">STAGE 3: BACKEND API &amp; PERSISTENCE ARCHITECTURE (SPRING BOOT)</text>
+    <text x="555" y="75" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0c1c30">Build Spring Boot REST APIs for files, notes, credentials; configure MySQL &amp; H2 database.</text>
+  </g>
+  <line x1="590" y1="472" x2="590" y2="504" stroke="#345880" stroke-width="4.2" marker-end="url(#uml-arrow)"/>
+
+  <!-- Stage 4 -->
+  <g transform="translate(35, 504)">
+    <rect width="1110" height="96" rx="7" fill="#e0ebf6" stroke="#203e5c" stroke-width="2.0"/>
+    <path d="M 0,7 A 7,7 0 0 1 7,0 L 1103,0 A 7,7 0 0 1 1110,7 L 1110,46 L 0,46 Z" fill="#345a80"/>
+    <line x1="0" y1="46" x2="1110" y2="46" stroke="#203e5c" stroke-width="1.5"/>
+    <text x="555" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">STAGE 4: SECURITY INTERCEPTOR &amp; RATE LIMITING PIPELINE</text>
+    <text x="555" y="75" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0c1c30">Configure TokenInterceptor for JWT validation, RateLimitFilter, and HTTP security headers.</text>
+  </g>
+  <line x1="590" y1="600" x2="590" y2="632" stroke="#345880" stroke-width="4.2" marker-end="url(#uml-arrow)"/>
+
+  <!-- Stage 5 -->
+  <g transform="translate(35, 632)">
+    <rect width="1110" height="96" rx="7" fill="#e0ebf6" stroke="#203e5c" stroke-width="2.0"/>
+    <path d="M 0,7 A 7,7 0 0 1 7,0 L 1103,0 A 7,7 0 0 1 1110,7 L 1110,46 L 0,46 Z" fill="#345a80"/>
+    <line x1="0" y1="46" x2="1110" y2="46" stroke="#203e5c" stroke-width="1.5"/>
+    <text x="555" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">STAGE 5: PANIC MODE (DURESS PASSWORD DECOY MECHANISM)</text>
+    <text x="555" y="75" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0c1c30">Implement dual-password logic in UserService to activate Decoy Vault and log silent alerts.</text>
+  </g>
+  <line x1="590" y1="728" x2="590" y2="760" stroke="#345880" stroke-width="4.2" marker-end="url(#uml-arrow)"/>
+
+  <!-- Stage 6 -->
+  <g transform="translate(35, 760)">
+    <rect width="1110" height="96" rx="7" fill="#e0ebf6" stroke="#203e5c" stroke-width="2.0"/>
+    <path d="M 0,7 A 7,7 0 0 1 7,0 L 1103,0 A 7,7 0 0 1 1110,7 L 1110,46 L 0,46 Z" fill="#345a80"/>
+    <line x1="0" y1="46" x2="1110" y2="46" stroke="#203e5c" stroke-width="1.5"/>
+    <text x="555" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">STAGE 6: FRONTEND UI &amp; REACTIVE STATE ARCHITECTURE</text>
+    <text x="555" y="75" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0c1c30">Develop responsive React 18 UI with Tailwind CSS and reactive Context State Providers.</text>
+  </g>
+  <line x1="590" y1="856" x2="590" y2="888" stroke="#345880" stroke-width="4.2" marker-end="url(#uml-arrow)"/>
+
+  <!-- Stage 7 -->
+  <g transform="translate(35, 888)">
+    <rect width="1110" height="96" rx="7" fill="#e0ebf6" stroke="#203e5c" stroke-width="2.0"/>
+    <path d="M 0,7 A 7,7 0 0 1 7,0 L 1103,0 A 7,7 0 0 1 1110,7 L 1110,46 L 0,46 Z" fill="#345a80"/>
+    <line x1="0" y1="46" x2="1110" y2="46" stroke="#203e5c" stroke-width="1.5"/>
+    <text x="555" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">STAGE 7: EPHEMERAL FILE SHARING SUBSYSTEM</text>
+    <text x="555" y="75" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0c1c30">Generate tokenized share links with expiration timestamps, download limits, and password gates.</text>
+  </g>
+  <line x1="590" y1="984" x2="590" y2="1016" stroke="#345880" stroke-width="4.2" marker-end="url(#uml-arrow)"/>
+
+  <!-- Stage 8 -->
+  <g transform="translate(35, 1016)">
+    <rect width="1110" height="96" rx="7" fill="#e0ebf6" stroke="#203e5c" stroke-width="2.0"/>
+    <path d="M 0,7 A 7,7 0 0 1 7,0 L 1103,0 A 7,7 0 0 1 1110,7 L 1110,46 L 0,46 Z" fill="#345a80"/>
+    <line x1="0" y1="46" x2="1110" y2="46" stroke="#203e5c" stroke-width="1.5"/>
+    <text x="555" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">STAGE 8: INTEGRATION &amp; SECURITY VALIDATION TESTING</text>
+    <text x="555" y="75" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0c1c30">Test client encryption, database ciphertext storage, rate limits, and decoy mode isolation.</text>
+  </g>
+  <line x1="590" y1="1112" x2="590" y2="1144" stroke="#345880" stroke-width="4.2" marker-end="url(#uml-arrow)"/>
+
+  <!-- Stage 9 -->
+  <g transform="translate(35, 1144)">
+    <rect width="1110" height="96" rx="7" fill="#e0ebf6" stroke="#203e5c" stroke-width="2.0"/>
+    <path d="M 0,7 A 7,7 0 0 1 7,0 L 1103,0 A 7,7 0 0 1 1110,7 L 1110,46 L 0,46 Z" fill="#345a80"/>
+    <line x1="0" y1="46" x2="1110" y2="46" stroke="#203e5c" stroke-width="1.5"/>
+    <text x="555" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">STAGE 9: CONTAINERIZATION &amp; DEPLOYMENT PREPARATION</text>
+    <text x="555" y="75" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0c1c30">Package multi-stage Dockerfiles and configure edge routing for production cloud deployment.</text>
+  </g>
+  <line x1="590" y1="1240" x2="590" y2="1268" stroke="#345880" stroke-width="4.2" marker-end="url(#uml-arrow)"/>
+
+  <!-- Final State Node (Bullseye: ?) -->
+  <circle cx="590" cy="1284" r="16" fill="#ffffff" stroke="#1c3450" stroke-width="2.4"/>
+  <circle cx="590" cy="1284" r="9" fill="#1c3450"/>
+</svg>

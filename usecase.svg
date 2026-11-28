@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048" width="100%" height="100%">
+  <defs>
+    <!-- StarUML Canvas Grid Pattern -->
+    <pattern id="staruml-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#E8EEF7" stroke-width="1.2"/>
+    </pattern>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#122334" />
+    </marker>
+
+    <style>
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 28px; font-weight: bold; fill: #0A192D; text-anchor: middle; }
+      .actor-label { font-family: 'Segoe UI', Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #0A192D; text-anchor: middle; }
+      .usecase-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16.5px; font-weight: bold; fill: #0A192D; text-anchor: middle; }
+      .line { stroke: #122334; stroke-width: 3.2; fill: none; stroke-linecap: round; }
+      .stick-figure { stroke: #122334; stroke-width: 3.8; fill: none; stroke-linecap: round; }
+      .boundary { stroke: #122334; stroke-width: 3.8; fill: #FFFFFF; }
+      .oval { stroke: #122334; stroke-width: 3.8; fill: #FFFFFF; }
+      .head { stroke: #122334; stroke-width: 3.8; fill: #FFFFFF; }
+      .frame { stroke: #879BB4; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Pure White Background -->
+  <rect width="2048" height="2048" fill="#FFFFFF" />
+
+  <!-- StarUML Background Grid -->
+  <rect width="2048" height="2048" fill="url(#staruml-grid)" />
+
+  <!-- StarUML Outer Diagram Frame -->
+  <rect x="35" y="35" width="1978" height="1978" class="frame" />
+
+  <!-- System Boundary Box -->
+  <rect x="460" y="95" width="1128" height="1858" class="boundary" />
+  <text x="1024" y="155" class="title">SecureVault (Zero-Knowledge Vault)</text>
+
+  <!-- Actor to Use Case Lines -->
+  <!-- Left Actor 1 (Security Administrator) -->
+  <line x1="275" y1="490" x2="550" y2="260" class="line" marker-end="url(#arrow)" />
+  <line x1="275" y1="490" x2="550" y2="480" class="line" marker-end="url(#arrow)" />
+  <line x1="275" y1="490" x2="550" y2="700" class="line" marker-end="url(#arrow)" />
+
+  <!-- Left Actor 2 (Vault User) -->
+  <line x1="275" y1="1350" x2="550" y2="980" class="line" marker-end="url(#arrow)" />
+  <line x1="275" y1="1350" x2="550" y2="1200" class="line" marker-end="url(#arrow)" />
+  <line x1="275" y1="1350" x2="550" y2="1420" class="line" marker-end="url(#arrow)" />
+  <line x1="275" y1="1350" x2="550" y2="1680" class="line" marker-end="url(#arrow)" />
+
+  <!-- Right Actor 1 (Public Recipient) -->
+  <line x1="1773" y1="455" x2="1498" y2="240" class="line" marker-end="url(#arrow)" />
+  <line x1="1773" y1="455" x2="1498" y2="445" class="line" marker-end="url(#arrow)" />
+  <line x1="1773" y1="455" x2="1498" y2="650" class="line" marker-end="url(#arrow)" />
+
+  <!-- Right Actor 2 (Duress User) -->
+  <line x1="1773" y1="980" x2="1498" y2="650" class="line" marker-end="url(#arrow)" />
+  <line x1="1773" y1="980" x2="1498" y2="865" class="line" marker-end="url(#arrow)" />
+  <line x1="1773" y1="980" x2="1498" y2="1075" class="line" marker-end="url(#arrow)" />
+
+  <!-- Right Actor 3 (Security Sentinel) -->
+  <line x1="1773" y1="1610" x2="1498" y2="1285" class="line" marker-end="url(#arrow)" />
+  <line x1="1773" y1="1610" x2="1498" y2="1500" class="line" marker-end="url(#arrow)" />
+  <line x1="1773" y1="1610" x2="1498" y2="1715" class="line" marker-end="url(#arrow)" />
+
+  <!-- Left Column Use Cases (7 Ovals) -->
+  <!-- Oval L1 -->
+  <ellipse cx="740" cy="260" rx="190" ry="60" class="oval" />
+  <text x="740" y="253" class="usecase-text">Configure Security</text>
+  <text x="740" y="275" class="usecase-text">Policies</text>
+
+  <!-- Oval L2 -->
+  <ellipse cx="740" cy="480" rx="190" ry="60" class="oval" />
+  <text x="740" y="473" class="usecase-text">Audit Active</text>
+  <text x="740" y="495" class="usecase-text">Sessions</text>
+
+  <!-- Oval L3 -->
+  <ellipse cx="740" cy="700" rx="190" ry="60" class="oval" />
+  <text x="740" y="693" class="usecase-text">Revoke Remote</text>
+  <text x="740" y="715" class="usecase-text">Sessions</text>
+
+  <!-- Oval L4 -->
+  <ellipse cx="740" cy="980" rx="190" ry="60" class="oval" />
+  <text x="740" y="973" class="usecase-text">Register &amp;</text>
+  <text x="740" y="995" class="usecase-text">Authenticate</text>
+
+  <!-- Oval L5 -->
+  <ellipse cx="740" cy="1200" rx="190" ry="60" class="oval" />
+  <text x="740" y="1193" class="usecase-text">Derive Master Key</text>
+  <text x="740" y="1215" class="usecase-text">(PBKDF2)</text>
+
+  <!-- Oval L6 -->
+  <ellipse cx="740" cy="1420" rx="190" ry="60" class="oval" />
+  <text x="740" y="1413" class="usecase-text">Encrypt &amp; Upload</text>
+  <text x="740" y="1435" class="usecase-text">Files (AES-GCM)</text>
+
+  <!-- Oval L7 -->
+  <ellipse cx="740" cy="1680" rx="190" ry="60" class="oval" />
+  <text x="740" y="1673" class="usecase-text">Manage Notes &amp;</text>
+  <text x="740" y="1695" class="usecase-text">Password Vault</text>
+
+  <!-- Right Column Use Cases (8 Ovals) -->
+  <!-- Oval R1 -->
+  <ellipse cx="1308" cy="240" rx="190" ry="60" class="oval" />
+  <text x="1308" y="233" class="usecase-text">Create Ephemeral</text>
+  <text x="1308" y="255" class="usecase-text">Share Link</text>
+
+  <!-- Oval R2 -->
+  <ellipse cx="1308" cy="445" rx="190" ry="60" class="oval" />
+  <text x="1308" y="438" class="usecase-text">Access Shared</text>
+  <text x="1308" y="460" class="usecase-text">File via Token</text>
+
+  <!-- Oval R3 -->
+  <ellipse cx="1308" cy="650" rx="190" ry="60" class="oval" />
+  <text x="1308" y="643" class="usecase-text">Download Decrypted</text>
+  <text x="1308" y="665" class="usecase-text">Payload</text>
+
+  <!-- Oval R4 -->
+  <ellipse cx="1308" cy="865" rx="190" ry="60" class="oval" />
+  <text x="1308" y="858" class="usecase-text">Authenticate with</text>
+  <text x="1308" y="880" class="usecase-text">Duress Password</text>
+
+  <!-- Oval R5 -->
+  <ellipse cx="1308" cy="1075" rx="190" ry="60" class="oval" />
+  <text x="1308" y="1068" class="usecase-text">Access Decoy</text>
+  <text x="1308" y="1090" class="usecase-text">Clean Vault</text>
+
+  <!-- Oval R6 -->
+  <ellipse cx="1308" cy="1285" rx="190" ry="60" class="oval" />
+  <text x="1308" y="1278" class="usecase-text">Trigger Silent</text>
+  <text x="1308" y="1300" class="usecase-text">Security Alert</text>
+
+  <!-- Oval R7 -->
+  <ellipse cx="1308" cy="1500" rx="190" ry="60" class="oval" />
+  <text x="1308" y="1493" class="usecase-text">Enforce IP Rate</text>
+  <text x="1308" y="1515" class="usecase-text">Limiting</text>
+
+  <!-- Oval R8 -->
+  <ellipse cx="1308" cy="1715" rx="190" ry="60" class="oval" />
+  <text x="1308" y="1708" class="usecase-text">Review Immutable</text>
+  <text x="1308" y="1730" class="usecase-text">Audit Logs</text>
+
+  <!-- Left Actor 1: Security Administrator -->
+  <circle cx="230" cy="416" r="26" class="head" />
+  <line x1="230" y1="442" x2="230" y2="510" class="stick-figure" />
+  <line x1="230" y1="464" x2="188" y2="502" class="stick-figure" />
+  <line x1="230" y1="464" x2="272" y2="502" class="stick-figure" />
+  <line x1="230" y1="510" x2="192" y2="575" class="stick-figure" />
+  <line x1="230" y1="510" x2="268" y2="575" class="stick-figure" />
+  <text x="230" y="605" class="actor-label">Security</text>
+  <text x="230" y="629" class="actor-label">Administrator</text>
+
+  <!-- Left Actor 2: Vault User -->
+  <circle cx="230" cy="1276" r="26" class="head" />
+  <line x1="230" y1="1302" x2="230" y2="1370" class="stick-figure" />
+  <line x1="230" y1="1324" x2="188" y2="1362" class="stick-figure" />
+  <line x1="230" y1="1324" x2="272" y2="1362" class="stick-figure" />
+  <line x1="230" y1="1370" x2="192" y2="1435" class="stick-figure" />
+  <line x1="230" y1="1370" x2="268" y2="1435" class="stick-figure" />
+  <text x="230" y="1465" class="actor-label">Vault</text>
+  <text x="230" y="1489" class="actor-label">User</text>
+
+  <!-- Right Actor 1: Public Recipient -->
+  <circle cx="1818" cy="381" r="26" class="head" />
+  <line x1="1818" y1="407" x2="1818" y2="475" class="stick-figure" />
+  <line x1="1818" y1="429" x2="1776" y2="467" class="stick-figure" />
+  <line x1="1818" y1="429" x2="1860" y2="467" class="stick-figure" />
+  <line x1="1818" y1="475" x2="1780" y2="540" class="stick-figure" />
+  <line x1="1818" y1="475" x2="1856" y2="540" class="stick-figure" />
+  <text x="1818" y="570" class="actor-label">Public</text>
+  <text x="1818" y="594" class="actor-label">Recipient</text>
+
+  <!-- Right Actor 2: Duress User -->
+  <circle cx="1818" cy="906" r="26" class="head" />
+  <line x1="1818" y1="932" x2="1818" y2="1000" class="stick-figure" />
+  <line x1="1818" y1="954" x2="1776" y2="992" class="stick-figure" />
+  <line x1="1818" y1="954" x2="1860" y2="992" class="stick-figure" />
+  <line x1="1818" y1="1000" x2="1780" y2="1065" class="stick-figure" />
+  <line x1="1818" y1="1000" x2="1856" y2="1065" class="stick-figure" />
+  <text x="1818" y="1095" class="actor-label">Duress</text>
+  <text x="1818" y="1119" class="actor-label">User</text>
+
+  <!-- Right Actor 3: Security Sentinel -->
+  <circle cx="1818" cy="1536" r="26" class="head" />
+  <line x1="1818" y1="1562" x2="1818" y2="1630" class="stick-figure" />
+  <line x1="1818" y1="1584" x2="1776" y2="1622" class="stick-figure" />
+  <line x1="1818" y1="1584" x2="1860" y2="1622" class="stick-figure" />
+  <line x1="1818" y1="1630" x2="1780" y2="1695" class="stick-figure" />
+  <line x1="1818" y1="1630" x2="1856" y2="1695" class="stick-figure" />
+  <text x="1818" y="1725" class="actor-label">Security</text>
+  <text x="1818" y="1749" class="actor-label">Sentinel</text>
+</svg>

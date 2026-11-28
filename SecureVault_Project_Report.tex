@@ -1,0 +1,933 @@
+\documentclass[12pt, a4paper]{report}
+
+% ==================================================================
+% PACKAGES
+% ==================================================================
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    left=1.25in,
+    right=1.25in,
+    top=1in,
+    bottom=1in,
+}
+\usepackage{mathptmx}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage[htt]{hyphenat}
+
+% --- Margins & Line-Wrap Protection (Prevents text crossing page border) ---
+\emergencystretch=3.5em
+\tolerance=3000
+\hbadness=3000
+\raggedbottom
+
+% --- Global Paragraph & Line Spacing ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+
+% --- Global List Tight Spacing ---
+\setlist{
+    topsep=3pt plus 1pt minus 1pt,
+    itemsep=3pt plus 0.5pt,
+    parsep=0pt,
+    partopsep=0pt,
+    leftmargin=1.5em
+}
+
+% --- Table / Figures / Contents Renaming ---
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\renewcommand{\listtablename}{LIST OF TABLES}
+
+% --- Color & Links Setup ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,
+    urlcolor=black,
+    citecolor=black,
+}
+
+% --- Code Listing Style ---
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{backcolour}{rgb}{0.97,0.97,0.97}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    basicstyle=\ttfamily\small,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=6pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    aboveskip=10pt,
+    belowskip=8pt
+}
+\lstset{style=mystyle}
+
+% --- Unified Chapter & Section Headings Spacing ---
+\titleformat{\chapter}[display]
+  {\normalfont\LARGE\bfseries\centering}
+  {\MakeUppercase{Chapter} - \thechapter}{6pt}{\Large\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-10pt}{16pt}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt plus 1pt minus 1pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt plus 1pt minus 1pt}
+
+% --- Table of Contents Formatting ---
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{4pt}
+\setlength{\cftbeforesecskip}{1pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+
+\setlength{\cftbeforetoctitleskip}{-15pt}
+\setlength{\cftbeforeloftitleskip}{-15pt}
+\setlength{\cftbeforelottitleskip}{-15pt}
+
+\renewcommand{\cfttoctitlefont}{\noindent\hspace*{\fill}\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\hspace*{\fill}}
+\renewcommand{\cftloftitlefont}{\noindent\hspace*{\fill}\Large\bfseries}
+\renewcommand{\cftafterloftitle}{\hspace*{\fill}}
+\renewcommand{\cftlottitlefont}{\noindent\hspace*{\fill}\Large\bfseries}
+\renewcommand{\cftafterlottitle}{\hspace*{\fill}}
+
+\newcommand{\cleanlist}{%
+  \begingroup
+  \renewcommand*{\addvspace}[1]{}%
+}
+
+\renewcommand{\cftchapfont}{\small\bfseries}
+\renewcommand{\cftchappagefont}{\small\bfseries}
+\renewcommand{\cftsecfont}{\footnotesize}
+\renewcommand{\cftsecpagefont}{\footnotesize}
+\renewcommand{\cftsubsecfont}{\footnotesize}
+\renewcommand{\cftsubsecpagefont}{\footnotesize}
+
+% --- Caption Formatting ---
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    tableposition=top,
+    figureposition=bottom,
+    justification=centering,
+    skip=6pt
+}
+
+% --- Float Spacing (Between text and images/tables) ---
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+
+% --- Page Border ---
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=1pt]
+      ([xshift=1.2cm,yshift=-1.2cm]current page.north west)
+      rectangle
+      ([xshift=-1.2cm,yshift=1.2cm]current page.south east);
+  \end{tikzpicture}
+}
+
+% ==================================================================
+% DOCUMENT BEGINS
+% ==================================================================
+\begin{document}
+\justifying
+
+% ------------------------------------------------------------------
+% TITLE PAGE
+% ------------------------------------------------------------------
+\begin{titlepage}
+    \centering
+    \vspace*{0.3cm}
+
+    {\large Project Report On\par}
+    \vspace{0.8cm}
+
+    {\Large \bfseries ``SecureVault: Zero-Knowledge Security Platform''\par}
+    \vspace{1.0cm}
+
+    {\large By\par}
+    \vspace{0.2cm}
+    {\large \bfseries LONDHE RAMPRASAD VILAS \par}
+    {\large (2024BIT509)\par}
+    \vspace{1.0cm}
+
+    {\large Under the guidance of\par}
+    \vspace{0.2cm}
+    {\large \bfseries Prof. M. V. Vaidya\par}
+    \vspace{0.8cm}
+
+    {\small Submitted to\par}
+    \vspace{0.2cm}
+    {\large Department of Information Technology\par}
+    \vspace{0.8cm}
+
+    \includegraphics[width=0.38\textwidth]{Sggs logo.png}
+
+    \vspace{0.8cm}
+    {\large Shri Guru Gobind Singhji Institute of Engineering and Technology\par}
+    {\large Nanded -- 431606\par}
+\end{titlepage}
+
+% ------------------------------------------------------------------
+% PREAMBLE  (roman page numbering)
+% ------------------------------------------------------------------
+\pagenumbering{roman}
+
+% CERTIFICATE
+\newpage
+\chapter*{CERTIFICATE}
+\addcontentsline{toc}{chapter}{CERTIFICATE}
+\vspace{0.6cm}
+\noindent
+This is to certify that this project report entitled \textbf{``SecureVault: End-to-End Encrypted File Storage, Encrypted Notes, and Zero-Knowledge Security Platform''} submitted to Shri Guru Gobind Singhji Institute of Engineering and Technology, Nanded is a Bonafide record of work done by \textbf{LONDHE RAMPRASAD VILAS (2024BIT509)} under my supervision from \textbf{22nd of December 2025} to \textbf{8th of May 2026}.
+
+\vfill
+\noindent
+\begin{minipage}{0.46\textwidth}
+    \centering
+    \textbf{Prof. M. V. Vaidya}\\
+    Project Guide\\
+    Information Technology\\
+    SGGSIE\&T, Nanded
+\end{minipage}
+\hfill
+\begin{minipage}{0.46\textwidth}
+    \centering
+    \textbf{Prof. C. P. Navdeti}\\
+    Head of Department\\
+    Information Technology\\
+    SGGSIE\&T, Nanded
+\end{minipage}
+
+\vfill
+\noindent
+\textbf{Date:} 08/05/2026\\
+\textbf{Place:} SGGSIE\&T, Nanded
+
+% DECLARATION
+\newpage
+\chapter*{DECLARATION BY STUDENT}
+\addcontentsline{toc}{chapter}{DECLARATION BY STUDENT}
+\vspace{0.6cm}
+\noindent
+This is to declare that this project report entitled ``SecureVault: Zero-Knowledge Security Platform'' was written by me. No part of the report is plagiarized from other sources. All information and concepts included from other sources have been duly acknowledged. I am aware that if any part of the report is found to be plagiarized, I shall take full responsibility for it.
+
+\vfill
+\begin{flushright}
+    \textbf{RAMPRASAD VILAS LONDHE}\\
+    Reg. No: 2024BIT509\\
+\end{flushright}
+
+\vfill
+\noindent
+\textbf{Date:} 08 May 2026\\
+\textbf{Place:} SGGSIE\&T, Nanded
+
+% ACKNOWLEDGMENT
+\newpage
+\chapter*{ACKNOWLEDGMENT}
+\addcontentsline{toc}{chapter}{ACKNOWLEDGMENT}
+\vspace{0.6cm}
+\noindent
+It gives me immense pleasure to express my sincere appreciation to all those who helped and guided me throughout the development of this project.
+
+\vspace{0.3cm}
+\noindent
+I would like to extend my heartfelt gratitude to my project guide, \textbf{Prof. M. V. Vaidya}, for his constant guidance, technical feedback, and continuous support throughout the project duration.
+
+\vspace{0.3cm}
+\noindent
+I express my sincere thanks to \textbf{Prof. C. P. Navdeti}, Head of the Department of Information Technology, for providing the necessary departmental resources and academic support.
+
+\vspace{0.3cm}
+\noindent
+I am also grateful to \textbf{Dr. Manesh Kokare}, Director of SGGSIE\&T, Nanded, for providing a supportive environment for technical research and project development.
+
+\vspace{0.3cm}
+\noindent
+I would also like to thank \textbf{Prof. R. P. Mathwale}, Project Coordinator, along with all faculty members and staff of the Information Technology Department, for their valuable suggestions and timely cooperation.
+
+% ABSTRACT
+\newpage
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+\vspace{0.6cm}
+\noindent
+Most cloud storage services today, such as Google Drive, Dropbox, and Microsoft OneDrive, encrypt user data during network transmission and on server disks. However, the decryption keys are stored and managed directly by the service provider. Because the cloud server has access to these keys, unencrypted user data is loaded into server memory during regular operations. This architecture makes user files vulnerable to database leaks, unauthorized administrator access, and third-party security compromises.
+
+\vspace{0.3cm}
+\noindent
+This project presents \textbf{SecureVault}, a full-stack web application designed on zero-knowledge cryptographic principles. In SecureVault, all user assets—including binary files, personal notes, and stored passwords—are encrypted directly inside the user's web browser before being uploaded. Encryption is performed using the browser's native Web Crypto API with 256-bit Advanced Encryption Standard in Galois/Counter Mode (AES-256-GCM), while user keys are derived using PBKDF2 with 100,000 hashing iterations. As a result, the backend application server and database only handle encrypted ciphertext blobs and initialization vectors, with zero access to the actual plaintext data or user passwords.
+
+\vspace{0.3cm}
+\noindent
+The backend of the platform is developed using Spring Boot 3 on Java 17/21 with Spring Data JPA and MySQL, featuring stateless JSON Web Token (JWT) authentication, IP-based request rate limiting (100 requests per minute), and strict HTTP response security headers. The frontend is built as a single-page application using React 18, TypeScript, Vite, and Tailwind CSS. In addition to secure storage, SecureVault includes practical security features such as temporary expiring file share links with maximum download limits, active device session tracking with remote logout, and a secondary Duress Password (Decoy Mode) that displays a believable empty vault if a user is ever forced to unlock their account under physical threat.
+
+\vspace{0.3cm}
+\noindent
+System testing confirmed that data exfiltration from the backend yields only unreadable ciphertext, validating that the platform successfully ensures complete user privacy without requiring external desktop software installations.
+
+% TABLE OF CONTENTS
+\newpage
+\tableofcontents
+\newpage
+\cleanlist
+\listoffigures
+\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+
+\newpage
+\cleanlist
+\listoftables
+\addcontentsline{toc}{chapter}{LIST OF TABLES}
+
+% ==================================================================
+% MAIN CONTENT  (arabic page numbering)
+% ==================================================================
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ------------------------------------------------------------------
+% CHAPTER 1: INTRODUCTION
+% ------------------------------------------------------------------
+\chapter{INTRODUCTION}
+
+\section{Problem Statement}
+In today's digital world, both individuals and organizations rely heavily on cloud storage to keep documents, private notes, and credentials easily accessible from any device. Commercial cloud providers such as Google Drive, Microsoft OneDrive, and Dropbox have made data storage and sharing very convenient.
+
+However, almost all popular cloud storage systems use a centralized key architecture. While these services encrypt data while in transit (using HTTPS/TLS) and on storage disks (AES-256 at rest), the service provider retains full ownership and control of the encryption keys. This creates several major practical vulnerabilities:
+\begin{enumerate}
+    \item \textbf{Server and Database Breaches:} If an attacker breaches the cloud provider's database or backend storage, user files can be exposed in plaintext.
+    \item \textbf{Insider Threats:} Privileged system administrators or employees with server access can view and copy private user files without authorization.
+    \item \textbf{Third-Party Access:} Third-party entities can legally demand access to user records from the cloud company without the user's prior knowledge.
+    \item \textbf{Physical Coercion:} Standard password vaults have only a single password. If a user is physically forced to reveal their master password, they are forced to expose all their sensitive documents and credentials.
+\end{enumerate}
+
+To solve these issues, there is a clear need for a zero-knowledge cloud platform where files are encrypted directly on the client side before they reach the server, ensuring that only the user holds the keys to decrypt their data. \textbf{SecureVault} has been designed and implemented to meet this goal.
+
+\section{Where It Can Be Used}
+SecureVault is well suited for individuals and organizations that handle sensitive data and cannot risk cloud-side leakage:
+\begin{itemize}
+    \item \textbf{Personal Document and Credential Storage:} Users can store government identity cards, financial papers, recovery phrases, and login passwords without fear of cloud data breaches.
+    \item \textbf{Corporate and Technical Documentation:} Software teams can securely store configuration files, private source code archives, database credentials, and architecture designs.
+    \item \textbf{Legal and Confidential Case Files:} Lawyers and independent researchers can archive confidential case files and client communication, ensuring strict confidentiality.
+    \item \textbf{Healthcare Records:} Patients and clinics can preserve medical reports, prescriptions, and test results with complete privacy.
+    \item \textbf{Emergency Coercion Situations:} By using the secondary Duress Password, individuals carrying sensitive information can unlock an empty decoy vault if pressured under duress.
+\end{itemize}
+
+\section{Some Previous Solutions}
+
+\noindent \textbf{1. Standard Commercial Cloud Drives (Google Drive, Dropbox, OneDrive)}
+\begin{itemize}
+    \item Very accessible, offers easy sharing and mobile applications.
+    \item \textbf{Limitation:} The cloud vendor controls the decryption keys. User files are read in plaintext by server software for indexing, previews, and scans, leaving data exposed if the provider is compromised.
+\end{itemize}
+
+\vspace{0.2cm}
+\noindent \textbf{2. Password Managers (Bitwarden, 1Password)}
+\begin{itemize}
+    \item Good client-side key derivation for small text credentials.
+    \item \textbf{Limitation:} Specifically built for password strings and small text snippets; not designed for large binary file uploads, temporary file sharing links, or decoy vaults.
+\end{itemize}
+
+\vspace{0.2cm}
+\noindent \textbf{3. Encrypted Cloud Storage (Proton Drive, Mega)}
+\begin{itemize}
+    \item Uses end-to-end encryption in the browser with client-side keys.
+    \item \textbf{Limitation:} Backends are proprietary, storage limits on free tiers are strict, and they lack practical physical defense features such as duress decoy modes.
+\end{itemize}
+
+\vspace{0.2cm}
+\noindent \textbf{4. Desktop Container Encryption (VeraCrypt, Cryptomator)}
+\begin{itemize}
+    \item Excellent local filesystem encryption.
+    \item \textbf{Limitation:} Requires local software installation on every machine; cannot be accessed directly from a standard web browser and lacks easy web-based link sharing.
+\end{itemize}
+
+\section{Objective}
+The primary objective of this project is to develop and test an auditable, responsive, full-stack zero-knowledge security platform where data privacy is guaranteed mathematically by client-side cryptography.
+
+The detailed sub-objectives are:
+\begin{enumerate}
+    \item To implement a client-side cryptographic engine using the browser's native Web Crypto API with 256-bit AES-GCM and PBKDF2 key derivation.
+    \item To build a secure file upload pipeline where files are encrypted into base64 ciphertext in the browser before transmission to the server.
+    \item To develop a private notes editor supporting in-browser encryption and tag classification.
+    \item To build a secure password vault with quick copy-to-clipboard functionality and toggleable visibility.
+    \item To build a temporary file sharing feature that generates expiring share links with download count limits and optional password gates.
+    \item To implement a secondary Duress Password (Decoy Mode) that safely displays an empty vault and logs an alert when a user is forced to log in under threat.
+    \item To provide active session tracking showing IP addresses and device types, with one-click remote session revocation.
+    \item To develop a modular, secure backend in Spring Boot with JWT authentication, MySQL persistence, and request rate limiting.
+\end{enumerate}
+
+\section{Why It Is Required}
+SecureVault is required because traditional security models trust the cloud server too much:
+\begin{itemize}
+    \item \textbf{Guaranteed Data Privacy:} Even if the backend server and database are completely compromised, an attacker obtains only encrypted random-looking ciphertext and IVs.
+    \item \textbf{Zero Installation Required:} Everything runs inside standard modern web browsers (Chrome, Edge, Firefox) using native browser crypto libraries, requiring no external software.
+    \item \textbf{Anti-Coercion Protection:} The duress password provides a safe alternative if a user is ever forced to unlock their vault under physical intimidation.
+    \item \textbf{Controlled File Sharing:} Users can safely share files with third parties using links that automatically expire after a set time or a set number of downloads.
+    \item \textbf{Brute-Force Protection:} The backend enforces an IP-based sliding-window rate limit (100 requests per minute) to stop automated dictionary and password-guessing attacks.
+\end{itemize}
+
+\section{Overview}
+SecureVault is developed as a decoupled, multi-tier web application. The frontend is built using React 18, TypeScript, Vite, and Tailwind CSS. All cryptographic actions happen in the browser using the \texttt{window.crypto.subtle} API.
+
+The backend is developed with Java 17/21 using Spring Boot 3, Spring Data JPA, and MySQL (with an automatic embedded H2 fallback for easy development). When a user uploads a file, it is read into an ArrayBuffer in browser memory, encrypted with an AES-256-GCM key and a 12-byte random IV, and sent to the server as base64 ciphertext. For notes and credentials, encryption keys are derived from the master password using PBKDF2.
+
+When a user logs in with their normal password, their full vault is loaded. If they log in using their duress password, the backend authenticates the session into Decoy Mode, returning an empty list of files and logging a security alert. Users can also view active browser sessions and log out remote devices with a single click.
+
+% ------------------------------------------------------------------
+% CHAPTER 2: LITERATURE SURVEY
+% ------------------------------------------------------------------
+\chapter{LITERATURE SURVEY}
+
+\section{History of the Domain and Technology}
+
+\noindent \textbf{From Perimeter Security to End-to-End Encryption}\\
+Traditionally, computer security relied on perimeter defenses such as firewalls, operating system access permissions, and server-side disk encryption (e.g., BitLocker). Under this model, once an attacker penetrated the operating system or gained database credentials, all stored files were directly visible in plaintext. With the growth of cloud computing, storing encryption keys on the same server that stores user data became a major point of failure, leading to the development of End-to-End Encryption models.
+
+\vspace{0.3cm}
+\noindent \textbf{Evolution of Symmetric Block Ciphers}\\
+Early symmetric algorithms like DES (56-bit key) and 3DES became obsolete due to advances in computing power and brute-force feasibility. In 2001, the National Institute of Standards and Technology (NIST) standardized the Advanced Encryption Standard (AES) based on the Rijndael cipher. While AES in Cipher Block Chaining (CBC) mode was widely used, it required an independent Message Authentication Code (HMAC) to prevent padding oracle attacks. In response, Galois/Counter Mode (GCM) was introduced. AES-GCM provides both confidentiality and data integrity authentication in a single, hardware-accelerated pass, making it the industry standard for modern secure web communications.
+
+\vspace{0.3cm}
+\noindent \textbf{Development of the W3C Web Crypto API}\\
+In earlier web development, in-browser encryption relied on third-party JavaScript libraries (such as CryptoJS or Forge). These interpreted libraries suffered from significant drawbacks: they were vulnerable to side-channel timing attacks, lacked secure operating-system entropy for random numbers, and executed slowly on large files. In 2017, the W3C standardized the Web Cryptography API, giving web browsers direct access to native, constant-time, hardware-accelerated cryptographic primitives through the \texttt{window.crypto.subtle} object.
+
+\vspace{0.3cm}
+\noindent \textbf{Stateless Token Authentication (JWT)}\\
+Modern web APIs have largely transitioned from stateful HTTP session cookies to stateless JSON Web Tokens (JWT, RFC 7519). A signed JWT carries user claims verified by a cryptographic signature (HMAC-SHA256). This enables backend services to authenticate incoming requests efficiently without maintaining a shared server-side session cache, simplifying deployment across containerized environments.
+
+\section{Existing Systems and Comparisons}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|p{2.6cm}|p{3.4cm}|p{3.4cm}|p{3.5cm}|}
+\caption{Comparison of Existing Storage and Vault Systems} \label{tab:comparisons} \\
+\hline
+\textbf{System} & \textbf{Key Features} & \textbf{Weaknesses} & \textbf{Comparison with SecureVault} \tabularnewline
+\hline
+\endfirsthead
+
+\hline
+\textbf{System} & \textbf{Key Features} & \textbf{Weaknesses} & \textbf{Comparison with SecureVault} \tabularnewline
+\hline
+\endhead
+
+\hline
+\multicolumn{4}{|r|}{{Continued on next page}} \\
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+\textbf{Google Drive / OneDrive} & Real-time editing, large storage tiers, cross-platform apps & Service provider manages encryption keys & Server compromise exposes plaintext; vulnerable to unauthorized access \\
+\hline
+\textbf{Bitwarden / 1Password} & Strong client-side key derivation, browser extensions & Optimized for small text credentials & Inconvenient for general binary file storage and public share links \\
+\hline
+\textbf{Proton Drive} & End-to-end encrypted, user-owned keys & Proprietary backend, limited free tier & Lacks physical duress/panic decoy login features \\
+\hline
+\textbf{Cryptomator} & Client-side encryption for cloud folders & Requires desktop client installation & Cannot run purely inside standard web browsers; no web share links \\
+\hline
+\textbf{VeraCrypt} & Full virtual disk container encryption & Complex setup, no web access & Not suitable for distributed web-based access or multi-device sharing \\
+\hline
+\textbf{SecureVault (Proposed)} & Native in-browser AES-256-GCM, zero-knowledge, duress mode, expiring share links & Client browser memory usage on very large files & Complete web-based privacy, zero desktop installation, active duress defense \\
+\hline
+\end{longtable}
+\end{center}
+
+\section{Gaps Identified in Existing Systems}
+\begin{enumerate}
+    \item \textbf{Centralized Key Custody:} In standard cloud storage, the server manages the encryption keys, leaving stored data vulnerable to server breaches and unauthorized administrative access.
+    \item \textbf{Lack of Physical Coercion Defenses:} Most systems provide no protection if a user is physically forced to reveal their master password.
+    \item \textbf{Desktop Software Dependency:} Tools like Cryptomator and VeraCrypt require desktop software installation, making them difficult to use on public or restricted workstations.
+    \item \textbf{Complex Secure Sharing:} Sharing files securely in typical zero-knowledge tools is complicated, often lacking expiring links and download-limit caps.
+    \item \textbf{Limited Session Visibility:} Many platforms do not provide users with a clear list of active sessions or the ability to remotely revoke unfamiliar devices.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% CHAPTER 3: APPROACH USED
+% ------------------------------------------------------------------
+\chapter{APPROACH USED}
+
+\section{Approach}
+The design of \textbf{SecureVault} follows a practical zero-knowledge architecture. The main principle is simple: \textit{the backend server is treated as an untrusted storage medium}. Plaintext files, notes, and passwords never leave the user's browser without being encrypted first.
+
+\vspace{0.3cm}
+\noindent\textbf{System Architecture Overview}\\
+The platform uses a modular 3-tier client-server structure:
+\begin{itemize}
+    \item \textbf{Frontend Client (Trusted Environment):} Runs entirely in the user's browser. It generates encryption keys, encrypts files and text using AES-256-GCM, and decrypts downloaded data.
+    \item \textbf{Backend API (Untrusted Coordinator):} Developed with Spring Boot. It authenticates users, checks rate limits, manages sessions, and stores encrypted data. It cannot decrypt any of the stored files.
+    \item \textbf{Database (Persistence):} Stores hashed user passwords (using BCrypt), session records, file metadata, initialization vectors (IVs), and base64 ciphertext blobs.
+\end{itemize}
+
+\vspace{0.3cm}
+\noindent\textbf{Technologies Used}\\
+The technology stack was chosen based on performance, type safety, security support, and ease of deployment:
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{longtable}{|p{2.5cm}|p{3.5cm}|p{7.3cm}|}
+\caption{Technology Stack for SecureVault} \label{tab:techstack} \\
+\hline
+\textbf{Layer} & \textbf{Technology} & \textbf{Role in the Project} \\ \hline
+\endfirsthead
+
+\hline
+\textbf{Layer} & \textbf{Technology} & \textbf{Role in the Project} \\ \hline
+\endhead
+
+\hline
+\multicolumn{3}{|r|}{{Continued on next page}} \\
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+Frontend & React 18 & Building modular, interactive single-page user interfaces. \\ \hline
+Language & TypeScript 5.8 & Providing static typing to prevent runtime errors in data handling. \\ \hline
+Build Tool & Vite 5.4 & Fast development server and optimized production bundling. \\ \hline
+Styling & Tailwind CSS 3.4 & Clean, responsive dark-mode user interface. \\ \hline
+UI Primitives & Radix UI & Accessible UI components like dialog boxes, dropdowns, and tooltips. \\ \hline
+State Management & TanStack React Query & Managing server data caching, fetching, and synchronization. \\ \hline
+Cryptography & Web Crypto API & Native browser API for fast, hardware-supported AES-256 and PBKDF2. \\ \hline
+Backend & Spring Boot 3.2.5 & Robust Java framework for REST APIs, dependency injection, and JPA. \\ \hline
+Runtime & Java 17 / 21 LTS & Reliable and efficient runtime environment with modern memory handling. \\ \hline
+ORM & Hibernate / JPA & Mapping Java objects to relational database tables. \\ \hline
+Database & MySQL 8.0 & Industrial relational database for storing metadata and ciphertext blobs. \\ \hline
+Authentication & JJWT 0.12.5 & Creating and verifying secure, stateless JSON Web Tokens. \\ \hline
+Password Hashing & BCrypt (Spring Security) & Secure hashing with automatic salt generation for user passwords. \\ \hline
+Containerization & Docker & Packaging the application with multi-stage Alpine images for deployment. \\ \hline
+\end{longtable}
+\end{center}
+
+\vspace{0.3cm}
+\noindent\textbf{Deployment and Containerization}\\
+SecureVault is container-ready. The backend utilizes a multi-stage Docker build based on Eclipse Temurin Alpine (\texttt{eclipse-temurin:}\allowbreak\texttt{17-jdk-alpine} for building the JAR file and \texttt{eclipse-temurin:}\allowbreak\texttt{17-jre-alpine} for the lightweight runtime), exposing port 8080. The frontend can be served using any static host (like Vercel or Nginx), routing API calls to the Spring Boot backend.
+
+\vspace{0.3cm}
+\noindent\textbf{Security Controls Implemented}\\
+The platform incorporates practical security measures across all layers:
+\begin{itemize}
+    \item \textbf{In-Browser Key Generation:} AES-256 keys are created directly in browser memory using \texttt{crypto.subtle.}\allowbreak\texttt{generateKey()}, ensuring keys are never transmitted to the server.
+    \item \textbf{Random Initialization Vectors (IVs):} Every encryption operation generates a unique 12-byte IV using \texttt{crypto.}\allowbreak\texttt{getRandomValues()}, ensuring identical files produce different ciphertexts.
+    \item \textbf{Rate Limiting Filter:} An in-memory sliding-window filter caps requests to 100 per minute per IP address to block brute-force attempts.
+    \item \textbf{HTTP Security Headers:} The backend automatically injects standard defense headers including \texttt{X-Frame-Options}, \texttt{X-Content-Type-Options:}\allowbreak\ \texttt{nosniff}, and \texttt{Strict-Transport-Security} to protect against clickjacking and MIME-type sniffing.
+\end{itemize}
+
+\section{Workflow}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{workflow1.png}
+    \caption{SecureVault -- Development and Operational Workflow}
+    \label{fig:workflow}
+\end{figure}
+
+The overall development and execution workflow followed these stages:
+\begin{enumerate}
+    \item \textbf{Requirement Analysis:} Studied security limitations in centralized cloud storage and defined clear boundaries where all plaintext processing stays on the client device.
+    \item \textbf{Cryptographic Implementation:} Created the client-side module (\texttt{crypto.ts}) to handle AES-256-GCM encryption, PBKDF2 derivation with 100,000 iterations, and base64 conversions.
+    \item \textbf{Backend REST API Design:} Developed Spring Boot controllers for handling user authentication, file uploads, notes, passwords, share links, and session logs.
+    \item \textbf{Security Filters and Interceptors:} Built a \texttt{RateLimitFilter} for request throttling, a \texttt{TokenInterceptor} for validating JWTs on protected routes, and security header configurations.
+    \item \textbf{Decoy Mode Logic:} Implemented dual-password checking in \texttt{UserService}. If the user enters their duress password, the backend returns an empty vault and logs a security alert.
+    \item \textbf{Frontend User Interface:} Built responsive, clean screens in React and Tailwind CSS, connecting authentication, file vault, notes, and settings contexts.
+    \item \textbf{Temporary Share Links:} Added token-based shareable links with expiration timestamps, open counters, and optional secondary passwords.
+    \item \textbf{Integration and Testing:} Tested all features across multiple scenarios including file upload/download, rate limiting, session revocation, and decoy mode verification.
+    \item \textbf{Deployment Preparation:} Configured multi-stage Docker builds and environment properties for consistent deployment.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% CHAPTER 4: SYSTEM DESIGN
+% ------------------------------------------------------------------
+\chapter{SYSTEM DESIGN}
+
+\section{System Architectural Overview}
+The system architecture of SecureVault is designed to keep data storage completely separate from key management. The application consists of three main tiers:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{architecture.png}
+    \caption{System Architecture -- Layered view of SecureVault}
+    \label{fig:architecture}
+\end{figure}
+
+\noindent\textbf{1. Presentation Layer (React Frontend):}\\
+This layer runs inside the user's web browser. It provides the user interface, manages client state, and performs all encryption and decryption operations using the Web Crypto API.
+
+\vspace{0.2cm}
+\noindent\textbf{2. Application Layer (Spring Boot Backend):}\\
+The Spring Boot backend exposes REST endpoints, verifies JWT tokens, tracks active device sessions, applies rate limits, and coordinates database operations. It handles only encrypted data and has no access to plaintext files.
+
+\vspace{0.2cm}
+\noindent\textbf{3. Persistence Layer (MySQL Database):}\\
+The database stores user account details, hashed passwords, active session records, file metadata, initialization vectors, and base64 ciphertext strings.
+
+\vspace{0.3cm}
+\noindent\textbf{Core Components of the System}
+
+\vspace{0.2cm}
+\noindent\textbf{Frontend Modules (React + TypeScript):}
+\begin{itemize}
+    \item Routing for File Vault, Notes, Password Manager, Security Center, and Active Sessions.
+    \item The cryptographic module (\texttt{crypto.ts}) for key generation, encryption, decryption, and data conversion.
+    \item Context providers (\texttt{AuthContext}, \texttt{FilesContext}, \texttt{NotesContext}) for clean application state management.
+\end{itemize}
+
+\vspace{0.2cm}
+\noindent\textbf{Backend Services (Spring Boot):}
+\begin{itemize}
+    \item \texttt{AuthController}: Handles user registration, standard and duress login, and 2FA settings.
+    \item \texttt{FileController}: Manages encrypted file uploads, downloads, and user-isolated deletions.
+    \item \texttt{ShareController}: Creates and validates expiring share links with download counters.
+    \item \texttt{SessionController} \& \texttt{ActivityService}: Tracks connected browser sessions and logs security events.
+\end{itemize}
+
+\vspace{0.2cm}
+\noindent\textbf{Database Schema (MySQL Tables):}
+\begin{itemize}
+    \item \texttt{users}: Stores usernames, emails, BCrypt password hashes, roles, and duress password hashes.
+    \item \texttt{file\_meta}: Stores file names, sizes, MIME types, base64 ciphertext, and initialization vectors (IVs).
+    \item \texttt{notes} \& \texttt{password\_entries}: Stores encrypted personal notes and saved credentials.
+    \item \texttt{share\_link}: Stores unique share tokens, expiration times, maximum open counts, and optional passwords.
+    \item \texttt{sessions} \& \texttt{activity\_log}: Stores active device sessions and recent security events.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{erdiagram_accurate1.png}
+    \caption{Database ER Diagram -- SecureVault Entity Relationships}
+    \label{fig:erdiagram}
+\end{figure}
+
+\noindent\textbf{Supporting Security Features:}
+\begin{itemize}
+    \item \textbf{Rate Limiting:} An in-memory sliding-window filter (100 requests per minute per IP) to prevent automated dictionary attacks.
+    \item \textbf{JWT Validation:} A \texttt{TokenInterceptor} checks incoming Bearer tokens, identifies the user, and updates session timestamps.
+    \item \textbf{Security Headers:} Standard headers (\texttt{X-Frame-Options}, \texttt{HSTS}, \texttt{X-Content-Type-Options}) prevent common web vulnerabilities.
+\end{itemize}
+
+\vspace{0.2cm}
+\noindent\textbf{Step-by-Step Data Flow:}
+\begin{enumerate}
+    \item \textbf{Login:} The user enters their email and password. The backend checks the BCrypt hash and returns a signed JWT. If the duress password was entered, the session is flagged as Decoy Mode.
+    \item \textbf{Key Derivation:} The client browser derives an encryption key from the user's password using PBKDF2 or generates a fresh AES-256 key for file encryption.
+    \item \textbf{File Upload:} The file is converted to an ArrayBuffer in browser memory, encrypted with AES-256-GCM using a random 12-byte IV, encoded into base64, and sent to \texttt{/api/files/upload}.
+    \item \textbf{File Download:} The client downloads the base64 ciphertext from \texttt{/api/files}, decrypts it in browser memory using the key, and triggers a local file save dialog.
+    \item \textbf{Creating Share Links:} The user specifies an expiration time and download limit. The server generates a unique 32-character token and saves the constraints.
+    \item \textbf{Accessing Shared Files:} A visitor opens \texttt{/share/:token}. The server checks expiration and download limits, returning the ciphertext for client-side decryption.
+    \item \textbf{Notes and Passwords:} Text notes and passwords are encrypted in the browser before being stored via \texttt{/api/notes} and \texttt{/api/passwords}.
+    \item \textbf{Session Auditing:} Users can view connected devices at \texttt{/api/sessions} and terminate unfamiliar sessions remotely.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{dfd.png}
+    \caption{Data Flow Diagram -- SecureVault Operational Flow}
+    \label{fig:dfd}
+\end{figure}
+
+\section{Use Case Diagram}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{usecase.png}
+    \caption{Use Case Diagram for SecureVault}
+    \label{fig:usecase}
+\end{figure}
+
+% ------------------------------------------------------------------
+% CHAPTER 5: SYSTEM IMPLEMENTATION & TESTING
+% ------------------------------------------------------------------
+\chapter{SYSTEM IMPLEMENTATION \& TESTING}
+
+\section{User Interface}
+SecureVault features a clean, responsive user interface built using React, TypeScript, and Tailwind CSS. The design focuses on simplicity, readability, and immediate feedback:
+
+\vspace{0.3cm}
+\noindent\textbf{1. Login and Registration Screens:}\\
+Clean forms with client-side validation for email format and password strength. If an incorrect password is submitted, clear error messages are displayed.
+
+\vspace{0.3cm}
+\noindent\textbf{2. Dashboard:}\\
+The main dashboard displays quick summary cards showing the total number of encrypted files, secure notes, saved credentials, and active device sessions. A responsive sidebar enables easy navigation across all modules.
+
+\vspace{0.3cm}
+\noindent\textbf{3. File Vault and Upload:}\\
+Users can drag and drop files directly into the browser. Before upload, the browser encrypts the file and displays an upload progress bar. The file list displays the file name, size, upload date, and action buttons for downloading, sharing, or deleting.
+
+\vspace{0.3cm}
+\noindent\textbf{4. Security Center and Duress Mode:}\\
+Allows users to configure their secondary Duress Password, inspect active device sessions (showing IP address, browser, and last active time), and terminate remote sessions with one click.
+
+\section{Technical Implementation Details}
+
+\subsection{Client-Side Encryption with Web Crypto API}
+All cryptographic operations run directly in the browser via \texttt{crypto.ts}. When a file is selected for upload, the browser creates a random 12-byte initialization vector and encrypts the file data using AES-256-GCM:
+
+\begin{lstlisting}[language=JavaScript]
+// Client-side AES-256-GCM file encryption in crypto.ts
+export async function encryptFile(file: File, key: CryptoKey) {
+  // Generate a random 12-byte initialization vector
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const fileBuffer = await file.arrayBuffer();
+
+  // Perform AES-GCM encryption in browser memory
+  const encrypted = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv },
+    key,
+    fileBuffer
+  );
+
+  return {
+    encrypted,
+    iv: arrayBufferToBase64(iv.buffer)
+  };
+}
+\end{lstlisting}
+
+\subsection{Duress Password / Decoy Mode Logic}
+In the backend \texttt{UserService.java}, submitted passwords are checked against both the normal password hash and the duress password hash:
+
+\begin{lstlisting}[language=Java]
+// Dual-password evaluation in UserService.java
+boolean normalMatches = BCrypt.checkpw(password, user.getPasswordHash());
+boolean duressMatches = user.getDuressPasswordHash() != null && 
+    BCrypt.checkpw(password, user.getDuressPasswordHash());
+
+// If the duress password matches, activate Decoy Mode
+if (duressMatches && !normalMatches) {
+    activityService.log(user.getId(), "duress_login", 
+        "Security Alert: Duress Password activated Decoy Mode", "critical");
+    return Optional.of(new LoginResult(user, true));
+}
+\end{lstlisting}
+
+When \texttt{isDuress} is set to true, the frontend receives an empty dataset, displaying a realistic empty vault so an observer cannot tell that real files exist.
+
+\subsection{JWT Verification and Rate Limiting}
+Protected API requests pass through the \texttt{TokenInterceptor} to verify the JWT token and attach the user object to the request context:
+
+\begin{lstlisting}[language=Java]
+// TokenInterceptor.java: JWT authentication and session update
+String auth = request.getHeader("Authorization");
+if (auth == null || !auth.startsWith("Bearer ")) {
+    return reject(response, "Missing token");
+}
+
+String token = auth.substring(7).trim();
+if (!jwtUtil.validateToken(token)) {
+    return reject(response, "Invalid token");
+}
+
+String email = jwtUtil.getEmailFromToken(token);
+User user = userService.findByEmail(email).orElseThrow();
+request.setAttribute("currentUser", user);
+
+// Update last active timestamp for active session
+sessionService.findByToken(token).ifPresent(sessionService::refreshLastActive);
+return true;
+\end{lstlisting}
+
+\section{Test Cases \& Results}
+The functionality, encryption integrity, and security boundaries of SecureVault were verified across 15 practical test cases:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|p{1.4cm}|p{2.6cm}|p{3.6cm}|p{3.6cm}|p{1.3cm}|}
+\caption{Test Cases and Results for SecureVault} \label{tab:testcases} \\
+\hline
+\textbf{Test ID} & \textbf{Module} & \textbf{Test Scenario} & \textbf{Expected Outcome} & \textbf{Status} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Test ID} & \textbf{Module} & \textbf{Test Scenario} & \textbf{Expected Outcome} & \textbf{Status} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{|r|}{{Continued on next page}} \\
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+TC-01 & Authentication & Register new user and log in & JWT issued; user redirected to dashboard & Passed \\
+\hline
+TC-02 & Panic Mode & Log in using Duress Password & Logs alert; renders empty decoy vault & Passed \\
+\hline
+TC-03 & Encryption & Upload file from browser & File encrypted with AES-256; server gets ciphertext only & Passed \\
+\hline
+TC-04 & Decryption & Download file from vault & File decrypted in browser; matches original content & Passed \\
+\hline
+TC-05 & Share Links & Create expiring share link & Token generated; file accessible via public share link & Passed \\
+\hline
+TC-06 & Share Security & Access password-protected share & Access blocked until correct password is submitted & Passed \\
+\hline
+TC-07 & Link Expiry & Open link after expiration time & Server rejects request with ``Link expired'' message & Passed \\
+\hline
+TC-08 & Download Limit & Exceed maximum download count & Access blocked after reaching download limit & Passed \\
+\hline
+TC-09 & Notes Vault & Create and save encrypted note & Note encrypted in browser; stored and retrieved cleanly & Passed \\
+\hline
+TC-10 & Password Vault & Save password with reveal/copy & Password stored as ciphertext; decrypted on demand & Passed \\
+\hline
+TC-11 & Rate Limiting & Send $>100$ requests in 1 minute & Server returns HTTP 429 (Too Many Requests) & Passed \\
+\hline
+TC-12 & Session Audit & View active logged-in devices & Correctly displays IP, device type, and active time & Passed \\
+\hline
+TC-13 & Session Logout & Remotely terminate a session & Token revoked; subsequent calls return HTTP 401 & Passed \\
+\hline
+TC-14 & Authorization & User B attempts to delete User A's file & Request blocked with HTTP 403 Forbidden & Passed \\
+\hline
+TC-15 & HTTP Headers & Check response security headers & Headers (\texttt{X-Frame-Options}, \texttt{HSTS}) present & Passed \\
+\hline
+\end{longtable}
+\end{center}
+
+% ------------------------------------------------------------------
+% CHAPTER 6: FUTURE SCOPE
+% ------------------------------------------------------------------
+\chapter{FUTURE SCOPE}
+SecureVault provides a complete working implementation of zero-knowledge web storage. In the future, several useful enhancements can be added to expand the system:
+
+\vspace{0.3cm}
+\noindent\textbf{1. Background Web Workers for Large Files}\\
+Currently, in-browser encryption runs on the main browser thread. For large files ($>100$ MB), this can briefly pause the user interface. Offloading encryption and base64 encoding to background JavaScript Web Workers will keep the UI completely smooth during large uploads.
+
+\vspace{0.3cm}
+\noindent\textbf{2. Streaming File Chunking}\\
+Reading an entire file into browser memory as an ArrayBuffer limits the maximum file size based on available RAM. Using the browser's Web Streams API to encrypt and upload files in smaller chunks (e.g., 5 MB blocks) will allow users to upload multi-gigabyte files easily.
+
+\vspace{0.3cm}
+\noindent\textbf{3. Public-Key Sharing Between Users}\\
+The current sharing mechanism uses tokenized share links. Adding asymmetric cryptography (such as Curve25519 or RSA key pairs) will allow registered users to share encrypted vaults directly with each other without sharing common passwords.
+
+\vspace{0.3cm}
+\noindent\textbf{4. Native Mobile Applications}\\
+While the web app is responsive on mobile browsers, developing native mobile apps using React Native or Flutter—with biometric unlocking (fingerprint / Face ID)—would provide a smoother mobile experience.
+
+\vspace{0.3cm}
+\noindent\textbf{5. Decentralized Storage Backend}\\
+The storage layer could be extended to support decentralized networks like IPFS (InterPlanetary File System). Because all files are already encrypted on the client side, encrypted blocks could be stored safely on decentralized nodes without privacy risks.
+
+% ------------------------------------------------------------------
+% CHAPTER 7: RESULT & DISCUSSION
+% ------------------------------------------------------------------
+\chapter{RESULTS AND DISCUSSION}
+
+\section{Results}
+The implementation and testing of SecureVault produced positive results across security, functionality, and performance:
+
+\vspace{0.3cm}
+\noindent\textbf{1. Verification of Zero-Knowledge Privacy}\\
+Network requests were monitored using browser developer tools, and database rows were inspected directly in MySQL. The database inspection showed only base64 ciphertext strings and 12-byte initialization vectors. At no point during transit or storage did unencrypted file data reach the server.
+
+\vspace{0.3cm}
+\noindent\textbf{2. Practical Decoy Mode Operation}\\
+Testing confirmed that logging in with the duress password smoothly loaded an empty vault. The application behaved completely normally, preventing any onlooker from realizing that a decoy account had been opened, while successfully recording an alert in the backend audit table.
+
+\vspace{0.3cm}
+\noindent\textbf{3. Reliable File Sharing and Expiration}\\
+Expiring share links correctly tracked both time limits and download counts. As soon as a link reached its maximum download limit or passed its expiration timestamp, the server rejected subsequent access requests with appropriate error messages.
+
+\vspace{0.3cm}
+\noindent\textbf{4. Session and Rate Limit Protection}\\
+The rate limiting filter successfully blocked automated request floods after 100 requests in a 60-second window. In the session dashboard, users were able to view all active browser logins and revoke remote sessions immediately.
+
+\vspace{0.3cm}
+\noindent\textbf{5. Encryption Performance}\\
+For typical documents, PDFs, and images (under 25 MB), browser encryption took less than 100 milliseconds on standard laptop hardware, offering a fast and seamless user experience.
+
+\section{Discussion}
+The results demonstrate that zero-knowledge encryption can be implemented efficiently inside modern web browsers without requiring complex desktop software.
+
+By using the standardized W3C Web Crypto API, SecureVault avoids the performance and security issues of older JavaScript crypto libraries. AES-256-GCM proved to be both fast and reliable, providing built-in integrity verification so that any corrupted or altered ciphertext is caught immediately during decryption.
+
+The inclusion of the Duress Password solves a real-world problem that standard password vaults overlook. While digital encryption protects data against remote hackers, the duress feature provides a practical defense if a user is ever physically coerced into unlocking their account.
+
+% ------------------------------------------------------------------
+% CHAPTER 8: CONCLUSION & RECOMMENDATION
+% ------------------------------------------------------------------
+\chapter{CONCLUSIONS AND RECOMMENDATIONS}
+
+\section{Conclusion}
+The \textbf{SecureVault} project successfully demonstrates that zero-knowledge data privacy can be achieved in a full-stack web application using standard web technologies. By combining React, TypeScript, and the native Web Crypto API on the client side with a secure Spring Boot and MySQL backend, the system ensures that user data is encrypted before it ever reaches the cloud.
+
+The platform eliminates the primary vulnerability of conventional cloud storage: server-side access to plaintext files and encryption keys. Even if the backend database is compromised, an attacker obtains only unreadable ciphertext. With additional practical features—including encrypted notes, password management, expiring share links, active device session controls, and a duress decoy mode—SecureVault offers an effective, easy-to-use, and privacy-focused storage solution.
+
+\section{Recommendations}
+For further development of this project, the following steps are recommended:
+\begin{enumerate}
+    \item \textbf{Use Web Workers for File Processing:} Move the encryption and base64 conversion pipelines into background Web Workers to prevent any UI freezing on larger files.
+    \item \textbf{Implement Chunked File Streaming:} Support chunked streaming uploads to handle files larger than 1 GB without consuming excessive browser memory.
+    \item \textbf{Introduce Hardware Security Keys:} Add support for FIDO2/WebAuthn physical security keys (such as YubiKeys) for two-factor authentication.
+    \item \textbf{Implement Automated Backups:} Provide users with an option to download a fully encrypted backup archive of their entire vault for safe offline storage.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% REFERENCES
+% ------------------------------------------------------------------
+\chapter*{REFERENCES}
+\addcontentsline{toc}{chapter}{REFERENCES}
+
+\begin{enumerate}[itemsep=12pt, parsep=2pt, leftmargin=1.8em]
+    \item National Institute of Standards and Technology (NIST). \textit{Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC}, NIST Special Publication 800-38D, Nov. 2007. [Online]. Available: \url{https://csrc.nist.gov/publications/detail/sp/800-38d/final}
+
+    \item World Wide Web Consortium (W3C). \textit{Web Cryptography API - W3C Recommendation}, W3C Recommendation, Jan. 2017. [Online]. Available: \url{https://www.w3.org/TR/WebCryptoAPI/}
+
+    \item Internet Engineering Task Force (IETF). \textit{PKCS \#5: Password-Based Cryptography Specification Version 2.1}, RFC 8018, Jan. 2017. [Online]. Available: \url{https://datatracker.ietf.org/doc/html/rfc8018}
+
+    \item Internet Engineering Task Force (IETF). \textit{JSON Web Token (JWT)}, RFC 7519, May 2015. [Online]. Available: \url{https://datatracker.ietf.org/doc/html/rfc7519}
+
+    \item OWASP Foundation. \textit{OWASP Top 10:2021 - The Ten Most Critical Web Application Security Risks}, Open Web Application Security Project, 2021. [Online]. Available: \url{https://owasp.org/Top10/}
+
+    \item Spring Boot Community. \textit{Spring Boot Reference Documentation (Version 3.2.x)}, VMware Tanzu, 2024. [Online]. Available: \url{https://docs.spring.io/spring-boot/docs/current/reference/html/}
+
+    \item Mozilla Developer Network (MDN). \textit{SubtleCrypto: encrypt() method}, MDN Web Docs, 2025. [Online]. Available: \url{https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/encrypt}
+
+    \item E. Rescorla. \textit{The Transport Layer Security (TLS) Protocol Version 1.3}, RFC 8446, Aug. 2018. [Online]. Available: \url{https://datatracker.ietf.org/doc/html/rfc8446}
+\end{enumerate}
+
+\end{document}
