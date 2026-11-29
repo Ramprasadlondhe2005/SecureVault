@@ -448,92 +448,54 @@ Modern web APIs have largely transitioned from stateful HTTP session cookies to 
 \chapter{APPROACH USED}
 
 \section{Approach}
-The design of \textbf{SecureVault} follows a practical zero-knowledge architecture. The main principle is simple: \textit{the backend server is treated as an untrusted storage medium}. Plaintext files, notes, and passwords never leave the user's browser without being encrypted first.
-
-\vspace{0.3cm}
-\noindent\textbf{System Architecture Overview}\\
-The platform uses a modular 3-tier client-server structure:
+The design of \textbf{SecureVault} follows a practical zero-knowledge architecture where \textit{the backend server is treated as an untrusted storage medium}. Plaintext files, notes, and credentials never leave the browser without prior client-side encryption. The platform implements a modular 3-tier structure:
 \begin{itemize}
-    \item \textbf{Frontend Client (Trusted Environment):} Runs entirely in the user's browser. It generates encryption keys, encrypts files and text using AES-256-GCM, and decrypts downloaded data.
-    \item \textbf{Backend API (Untrusted Coordinator):} Developed with Spring Boot. It authenticates users, checks rate limits, manages sessions, and stores encrypted data. It cannot decrypt any of the stored files.
-    \item \textbf{Database (Persistence):} Stores hashed user passwords (using BCrypt), session records, file metadata, initialization vectors (IVs), and base64 ciphertext blobs.
+    \item \textbf{Frontend Client (Trusted Boundary):} Executes inside the browser sandbox, performing PBKDF2 key derivation, AES-256-GCM encryption/decryption, and UI state orchestration.
+    \item \textbf{Backend API (Untrusted Coordinator):} Developed with Spring Boot 3 to enforce token authentication, rate limits, session invalidation, and ciphertext persistence.
+    \item \textbf{Database (Persistence Layer):} Relational MySQL schema storing BCrypt password hashes, session descriptors, file metadata, initialization vectors, and encrypted base64 payload blobs.
 \end{itemize}
 
-\vspace{0.3cm}
-\noindent\textbf{Technologies Used}\\
-The technology stack was chosen based on performance, type safety, security support, and ease of deployment:
-\begin{center}
-\renewcommand{\arraystretch}{1.2}
+\begin{table}[htbp]
+\centering
+\caption{Technology Stack for SecureVault}
+\label{tab:techstack}
+\vspace{2pt}
+\renewcommand{\arraystretch}{1.10}
 \small
-\begin{longtable}{|p{2.5cm}|p{3.5cm}|p{7.3cm}|}
-\caption{Technology Stack for SecureVault} \label{tab:techstack} \\
+\begin{tabular}{|p{2.6cm}|p{3.6cm}|p{7.4cm}|}
 \hline
 \textbf{Layer} & \textbf{Technology} & \textbf{Role in the Project} \\ \hline
-\endfirsthead
+Frontend & React 18 / TypeScript 5.8 & Modular, type-safe single-page reactive user interface \\ \hline
+Build \& Style & Vite 5.4 / Tailwind CSS & Production asset bundling and responsive dark-mode cyber vault \\ \hline
+Cryptography & W3C Web Crypto API & Native in-browser AES-256-GCM and PBKDF2 key derivation \\ \hline
+Backend API & Spring Boot 3.2.5 / Java 17 & RESTful microservices, Spring Security, and JPA transactions \\ \hline
+Database & MySQL 8.0 & Relational storage of user metadata, session logs, and ciphertexts \\ \hline
+Authentication & JJWT 0.12.5 / BCrypt & Stateless HMAC-SHA-256 token verification and salted password hashing \\ \hline
+Deployment & Docker (Alpine Linux) & Containerized multi-stage JAR runtime on Render and Vercel CDN \\ \hline
+\end{tabular}
+\end{table}
 
-\hline
-\textbf{Layer} & \textbf{Technology} & \textbf{Role in the Project} \\ \hline
-\endhead
+\noindent\textbf{Deployment and Security Controls}\\
+SecureVault utilizes a multi-stage Docker build based on \texttt{eclipse-temurin:}allowbreak\texttt{17-jdk-alpine} and \texttt{eclipse-temurin:}allowbreak\texttt{17-jre-alpine}. The platform enforces in-browser key generation via \texttt{crypto.subtle.generateKey()}, unique 12-byte IVs via \texttt{crypto.getRandomValues()}, a sliding-window rate limit (100 req/min per IP), and defense-in-depth HTTP security headers (\texttt{X-Frame-Options: DENY}, \texttt{X-Content-Type-Options: nosniff}, \texttt{Strict-Transport-Security}).
 
-\hline
-\multicolumn{3}{|r|}{{Continued on next page}} \\
-\hline
-\endfoot
-
-\hline
-\endlastfoot
-
-Frontend & React 18 & Building modular, interactive single-page user interfaces. \\ \hline
-Language & TypeScript 5.8 & Providing static typing to prevent runtime errors in data handling. \\ \hline
-Build Tool & Vite 5.4 & Fast development server and optimized production bundling. \\ \hline
-Styling & Tailwind CSS 3.4 & Clean, responsive dark-mode user interface. \\ \hline
-UI Primitives & Radix UI & Accessible UI components like dialog boxes, dropdowns, and tooltips. \\ \hline
-State Management & TanStack React Query & Managing server data caching, fetching, and synchronization. \\ \hline
-Cryptography & Web Crypto API & Native browser API for fast, hardware-supported AES-256 and PBKDF2. \\ \hline
-Backend & Spring Boot 3.2.5 & Robust Java framework for REST APIs, dependency injection, and JPA. \\ \hline
-Runtime & Java 17 / 21 LTS & Reliable and efficient runtime environment with modern memory handling. \\ \hline
-ORM & Hibernate / JPA & Mapping Java objects to relational database tables. \\ \hline
-Database & MySQL 8.0 & Industrial relational database for storing metadata and ciphertext blobs. \\ \hline
-Authentication & JJWT 0.12.5 & Creating and verifying secure, stateless JSON Web Tokens. \\ \hline
-Password Hashing & BCrypt (Spring Security) & Secure hashing with automatic salt generation for user passwords. \\ \hline
-Containerization & Docker & Packaging the application with multi-stage Alpine images for deployment. \\ \hline
-\end{longtable}
-\end{center}
-
-\vspace{0.3cm}
-\noindent\textbf{Deployment and Containerization}\\
-SecureVault is container-ready. The backend utilizes a multi-stage Docker build based on Eclipse Temurin Alpine (\texttt{eclipse-temurin:}\allowbreak\texttt{17-jdk-alpine} for building the JAR file and \texttt{eclipse-temurin:}\allowbreak\texttt{17-jre-alpine} for the lightweight runtime), exposing port 8080. The frontend can be served using any static host (like Vercel or Nginx), routing API calls to the Spring Boot backend.
-
-\vspace{0.3cm}
-\noindent\textbf{Security Controls Implemented}\\
-The platform incorporates practical security measures across all layers:
-\begin{itemize}
-    \item \textbf{In-Browser Key Generation:} AES-256 keys are created directly in browser memory using \texttt{crypto.subtle.}\allowbreak\texttt{generateKey()}, ensuring keys are never transmitted to the server.
-    \item \textbf{Random Initialization Vectors (IVs):} Every encryption operation generates a unique 12-byte IV using \texttt{crypto.}\allowbreak\texttt{getRandomValues()}, ensuring identical files produce different ciphertexts.
-    \item \textbf{Rate Limiting Filter:} An in-memory sliding-window filter caps requests to 100 per minute per IP address to block brute-force attempts.
-    \item \textbf{HTTP Security Headers:} The backend automatically injects standard defense headers including \texttt{X-Frame-Options}, \texttt{X-Content-Type-Options:}\allowbreak\ \texttt{nosniff}, and \texttt{Strict-Transport-Security} to protect against clickjacking and MIME-type sniffing.
-\end{itemize}
-
+\newpage
 \section{Workflow}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.88\textwidth]{workflow1.png}
     \caption{SecureVault -- Development and Operational Workflow}
     \label{fig:workflow}
 \end{figure}
 
-The overall development and execution workflow followed these stages:
+The overall development and execution workflow followed these structured stages:
 \begin{enumerate}
-    \item \textbf{Requirement Analysis:} Studied security limitations in centralized cloud storage and defined clear boundaries where all plaintext processing stays on the client device.
-    \item \textbf{Cryptographic Implementation:} Created the client-side module (\texttt{crypto.ts}) to handle AES-256-GCM encryption, PBKDF2 derivation with 100,000 iterations, and base64 conversions.
-    \item \textbf{Backend REST API Design:} Developed Spring Boot controllers for handling user authentication, file uploads, notes, passwords, share links, and session logs.
-    \item \textbf{Security Filters and Interceptors:} Built a \texttt{RateLimitFilter} for request throttling, a \texttt{TokenInterceptor} for validating JWTs on protected routes, and security header configurations.
-    \item \textbf{Decoy Mode Logic:} Implemented dual-password checking in \texttt{UserService}. If the user enters their duress password, the backend returns an empty vault and logs a security alert.
-    \item \textbf{Frontend User Interface:} Built responsive, clean screens in React and Tailwind CSS, connecting authentication, file vault, notes, and settings contexts.
-    \item \textbf{Temporary Share Links:} Added token-based shareable links with expiration timestamps, open counters, and optional secondary passwords.
-    \item \textbf{Integration and Testing:} Tested all features across multiple scenarios including file upload/download, rate limiting, session revocation, and decoy mode verification.
-    \item \textbf{Deployment Preparation:} Configured multi-stage Docker builds and environment properties for consistent deployment.
+    \item \textbf{Requirement Analysis:} Defined security boundaries ensuring all plaintext processing, master key derivation, and file decryption remain strictly inside client memory.
+    \item \textbf{Cryptographic Implementation:} Created the client module (\texttt{crypto.ts}) to handle hardware-accelerated AES-256-GCM encryption, PBKDF2 derivation with 100,000 iterations, and base64 conversions.
+    \item \textbf{Backend REST API Design:} Built Spring Boot controllers for user authentication, encrypted file transfers, secure notes, credentials, and session auditing.
+    \item \textbf{Security Filters and Interceptors:} Implemented an IP-based sliding-window \texttt{RateLimitFilter} (100 req/min) and a \texttt{TokenInterceptor} for JWT authorization.
+    \item \textbf{Decoy Mode Engineering:} Implemented dual-password checking in \texttt{UserService}; authenticating with the duress password loads an empty vault and logs a stealth alert.
+    \item \textbf{Integration and Deployment:} Tested file sharing, session revocation, and data integrity, packaging the application into lightweight multi-stage Docker containers for cloud deployment.
 \end{enumerate}
 
 % ------------------------------------------------------------------
