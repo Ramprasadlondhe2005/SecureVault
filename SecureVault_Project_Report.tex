@@ -603,12 +603,12 @@ The database stores user account details, hashed passwords, active session recor
 \chapter{SYSTEM IMPLEMENTATION \& TESTING}
 
 \section{User Interface}
-SecureVault features a clean, responsive user interface built using React 18, TypeScript 5.8, and Tailwind CSS. The design focuses on operational clarity and immediate cryptographic feedback:
+SecureVault features a clean, responsive user interface engineered using React 18, TypeScript 5.8, and Tailwind CSS. The design focuses on operational clarity and immediate cryptographic feedback:
 \begin{itemize}
-    \item \textbf{Authentication Interface:} Validates credentials with client-side regex rules, password strength meters, and dual-password setup for standard and duress accounts.
-    \item \textbf{Encrypted File Vault:} Supports drag-and-drop file ingestion, real-time in-browser cryptographic progress bars, and granular controls for downloading, sharing, or deleting files.
+    \item \textbf{Authentication Interface:} Form validation with client-side regex rules, password strength meters, and dual-password setup for standard and duress accounts.
+    \item \textbf{Encrypted File Vault:} Drag-and-drop file ingestion, real-time in-browser encryption progress bars, and granular controls for downloading, sharing, or deleting files.
     \item \textbf{Secure Notes \& Passwords:} In-place encrypted text editors with tag categorization and one-click password copying with automated clipboard auto-clearing.
-    \item \textbf{Security Center \& Active Sessions:} Displays connected devices (IP address, user agent, last-active timestamp) with one-click remote session revocation and duress password management.
+    \item \textbf{Security Center \& Active Sessions:} Displays connected devices (IP address, user agent, last-active timestamp) with one-click remote session revocation and duress configuration.
 \end{itemize}
 
 \section{Technical Implementation Details}
@@ -616,29 +616,22 @@ SecureVault features a clean, responsive user interface built using React 18, Ty
 \subsection{Client-Side Encryption with Web Crypto API}
 All cryptographic operations run directly inside the browser sandbox via \texttt{crypto.ts}. When a file is uploaded, the browser creates a random 12-byte initialization vector and encrypts the file buffer using AES-256-GCM:
 
-\begin{lstlisting}[language=JavaScript, caption={Client-Side AES-256-GCM Encryption in crypto.ts}]
+\begin{lstlisting}[language=JavaScript, caption={Client-Side AES-256-GCM File Encryption in crypto.ts}]
 export async function encryptFile(file: File, key: CryptoKey) {
-  // Generate a cryptographically secure 12-byte IV
+  // Generate a random 12-byte IV for authenticated encryption
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const fileBuffer = await file.arrayBuffer();
 
-  // Execute native AES-256-GCM encryption in browser memory
   const encrypted = await crypto.subtle.encrypt(
-    { name: "AES-GCM", iv },
-    key,
-    fileBuffer
+    { name: "AES-GCM", iv }, key, fileBuffer
   );
-
-  return {
-    encrypted,
-    iv: arrayBufferToBase64(iv.buffer)
-  };
+  return { encrypted, iv: arrayBufferToBase64(iv.buffer) };
 }
 \end{lstlisting}
 
 \newpage
 \subsection{Duress Password / Decoy Mode Logic}
-In the backend \texttt{UserService.java}, incoming passwords are simultaneously evaluated against normal and duress hashes using salted BCrypt:
+In the backend \texttt{UserService.java}, submitted passwords are simultaneously evaluated against normal and duress hashes using salted BCrypt:
 
 \begin{lstlisting}[language=Java, caption={Dual-Password Duress Evaluation in UserService.java}]
 boolean normalMatches = BCrypt.checkpw(password, user.getPasswordHash());
@@ -653,20 +646,17 @@ if (duressMatches && !normalMatches) {
 }
 \end{lstlisting}
 
-When \texttt{isDuress} is true, the frontend receives an empty dataset, displaying a realistic empty vault so an onlooker cannot detect that actual sensitive files exist.
+When \texttt{isDuress} is true, the backend returns an empty dataset, displaying a realistic empty vault so an onlooker cannot detect that actual sensitive files exist.
 
 \subsection{JWT Verification and Rate Limiting}
-Protected endpoints pass through a \texttt{TokenInterceptor} to validate JWT tokens and extract user context:
+Protected API requests pass through the \texttt{TokenInterceptor} to verify the JWT token and attach the authenticated user context:
 
-\begin{lstlisting}[language=Java, caption={JWT Authentication in TokenInterceptor.java}]
+\begin{lstlisting}[language=Java, caption={JWT Token Verification in TokenInterceptor.java}]
 String auth = request.getHeader("Authorization");
-if (auth == null || !auth.startsWith("Bearer ")) {
-    return reject(response, "Missing token");
-}
+if (auth == null || !auth.startsWith("Bearer ")) return reject(response, "Missing token");
 String token = auth.substring(7).trim();
-if (!jwtUtil.validateToken(token)) {
-    return reject(response, "Invalid token");
-}
+if (!jwtUtil.validateToken(token)) return reject(response, "Invalid token");
+
 String email = jwtUtil.getEmailFromToken(token);
 User user = userService.findByEmail(email).orElseThrow();
 request.setAttribute("currentUser", user);
@@ -674,11 +664,11 @@ sessionService.findByToken(token).ifPresent(sessionService::refreshLastActive);
 return true;
 \end{lstlisting}
 
-An in-memory sliding-window \texttt{RateLimitFilter} limits incoming calls to 100 req/min per IP, while HTTP security headers (HSTS, \texttt{X-Frame-Options: DENY}, \texttt{X-Content-Type-Options: nosniff}) defend against common web vectors.
+An in-memory sliding-window \texttt{RateLimitFilter} limits incoming calls to 100 req/min per IP, while HTTP security headers (\texttt{X-Frame-Options: DENY}, \texttt{X-Content-Type-Options: nosniff}, \texttt{HSTS}) defend against clickjacking and MIME-type sniffing.
 
 \newpage
 \section{Test Cases \& Results}
-The security, functionality, and cryptographic boundaries of SecureVault were verified across 12 practical test scenarios:
+The functionality, encryption integrity, and security boundaries of SecureVault were verified across 12 practical test scenarios:
 
 \begin{table}[htbp]
 \centering
@@ -695,25 +685,25 @@ TC-01 & Authentication & Register new user and log in & JWT issued; user redirec
 \hline
 TC-02 & Panic Mode & Log in using Duress Password & Logs alert; renders empty decoy vault & Passed \\
 \hline
-TC-03 & Encryption & Upload binary file from browser & AES-256 encrypted; server receives ciphertext only & Passed \\
+TC-03 & Encryption & Upload binary file from browser & AES-256 encrypted; server receives ciphertext & Passed \\
 \hline
-TC-04 & Decryption & Download file from vault & Decrypted in browser memory; checksum matches & Passed \\
+TC-04 & Decryption & Download file from vault & Decrypted in browser; matches original checksum & Passed \\
 \hline
-TC-05 & Share Links & Create expiring share link & Token generated; file accessible via public share & Passed \\
+TC-05 & Share Links & Create expiring share link & Token generated; accessible via public URL & Passed \\
 \hline
-TC-06 & Share Security & Access password-protected share & Access blocked until correct password is submitted & Passed \\
+TC-06 & Share Security & Access password-protected share & Access blocked until correct password submitted & Passed \\
 \hline
-TC-07 & Link Expiry & Open link after expiration time & Server rejects request with ``Link expired'' message & Passed \\
+TC-07 & Link Expiry & Open link after expiration time & Server rejects request with ``Link expired'' & Passed \\
 \hline
 TC-08 & Download Cap & Exceed maximum download count & Access blocked after reaching download limit & Passed \\
 \hline
-TC-09 & Notes Vault & Create and save encrypted note & Note encrypted in browser; stored and retrieved cleanly & Passed \\
+TC-09 & Notes Vault & Create and save encrypted note & Note encrypted in browser; retrieved cleanly & Passed \\
 \hline
 TC-10 & Password Vault & Save password with reveal/copy & Password stored as ciphertext; decrypted on demand & Passed \\
 \hline
 TC-11 & Rate Limiting & Send $>100$ requests in 1 minute & Server returns HTTP 429 (Too Many Requests) & Passed \\
 \hline
-TC-12 & Session Audit & Remotely terminate a session & Token revoked; subsequent calls return HTTP 401 & Passed \\
+TC-12 & Session Audit & Terminate remote device session & Token revoked; subsequent calls return HTTP 401 & Passed \\
 \hline
 \end{tabular}
 \end{table}
