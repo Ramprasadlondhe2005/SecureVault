@@ -19,3 +19,13 @@ data/
 Thumbs.db
 .idea/
 .vscode/
+
+# LaTeX Documents
+*.tex
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+
